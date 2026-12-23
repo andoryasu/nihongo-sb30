@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Soal Bahasa Jepang — Bab 1 (Gaya JFT-Basic A2)</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#5f6b7a;--bd:#dce2ea;--pr:#2558d9;--prbg:#eef3ff;--ok:#157a4c;--okbg:#e8f7ef;--no:#c22d38;--nobg:#fdecef;--sel:#2558d9;--selbg:#eef3ff}
+@media(prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#171e27;--tx:#e8edf3;--mu:#98a5b5;--bd:#2a3441;--pr:#5b8cff;--prbg:#1b2740;--ok:#34b87a;--okbg:#132b20;--no:#ef616b;--nobg:#331a1f;--sel:#5b8cff;--selbg:#1b2740}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.55;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto;padding:12px 12px 32px}
+header{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+header h1{margin:0 0 2px;font-size:1.1rem;line-height:1.3}
+header p{margin:0;color:var(--mu);font-size:.82rem}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.btn{appearance:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:8px 12px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:inherit;line-height:1.2}
+.btn:active{transform:scale(.98)}
+.btn.on,.btn.primary{background:var(--pr);border-color:var(--pr);color:#fff}
+.btn.danger{color:var(--no)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.spacer{flex:1}
+.stats{display:flex;flex-wrap:wrap;gap:8px;font-size:.8rem;color:var(--mu);margin:8px 2px 6px}
+.stats b{color:var(--tx)}
+.prog{height:6px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:10px}
+.prog>i{display:block;height:100%;background:var(--pr);width:0;transition:width .2s}
+.navgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:10px}
+@media(max-width:460px){.navgrid{grid-template-columns:repeat(5,1fr)}}
+.dot{border:1px solid var(--bd);background:var(--card);color:var(--mu);border-radius:7px;padding:7px 0;font-size:.8rem;font-weight:600;cursor:pointer;font-family:inherit;text-align:center}
+.dot.cur{outline:2px solid var(--pr);outline-offset:-2px;color:var(--tx)}
+.dot.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.dot.no{background:var(--nobg);border-color:var(--no);color:var(--no)}
+.dot.ans{background:var(--selbg);border-color:var(--sel);color:var(--sel)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:10px}
+.sec{display:inline-block;font-size:.75rem;font-weight:700;color:var(--pr);background:var(--prbg);padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.qnum{font-size:.85rem;color:var(--mu);margin-bottom:6px;font-weight:600}
+.intro{margin:0 0 10px;font-size:.95rem}
+.jp{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:1.05rem;line-height:1.75;margin:0 0 10px;word-break:break-word}
+.ask{margin:0 0 12px;font-weight:600;font-size:.95rem}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--bd);border-radius:10px;padding:12px;font-size:.96rem;line-height:1.5;color:var(--tx);cursor:pointer;font-family:inherit}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt:disabled{cursor:default}
+.opt .lbl{flex:0 0 26px;height:26px;border-radius:6px;background:var(--bg);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700}
+.opt.sel{border-color:var(--sel);background:var(--selbg)}
+.opt.sel .lbl{background:var(--sel);border-color:var(--sel);color:#fff}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .lbl{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no .lbl{background:var(--no);border-color:var(--no);color:#fff}
+.exp{margin-top:12px;border-top:1px dashed var(--bd);padding-top:12px}
+.exp-h{font-size:.85rem;font-weight:700;margin:0 0 8px}
+.exp-h.ok{color:var(--ok)}
+.exp-h.no{color:var(--no)}
+.exp-list{display:flex;flex-direction:column;gap:6px}
+.exp-row{font-size:.88rem;padding:7px 10px;border-radius:8px;background:var(--bg);border-left:3px solid var(--bd);line-height:1.45}
+.exp-row.ok{border-left-color:var(--ok);background:var(--okbg)}
+.exp-row.no{border-left-color:var(--no)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:4px;margin:0 4px 0 2px;vertical-align:1px}
+.tag.ok{background:var(--ok);color:#fff}
+.tag.no{background:var(--no);color:#fff}
+.footnav{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.scorebox{text-align:center;padding:18px 12px}
+.scorebox .big{font-size:2.1rem;font-weight:800;color:var(--pr);line-height:1.1}
+.scorebox p{margin:6px 0 0;color:var(--mu);font-size:.9rem}
+.hide-furi .furi{display:none}
+.note{text-align:center;color:var(--mu);font-size:.75rem;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+(function(){
+var KEY='jft_bab1_state_v1';
+var L=['A','B','C','D'];
+var Q=[
+{s:'Bagian 1: Dialog Situasi Harian',t:'Ungkapan Penutup Perkenalan (Bab 1)',i:'Sdr. Miller pertama kali berkenalan dengan Sdr. Sato. Ia menyebutkan nama dan asalnya, lalu menutup perkenalan dirinya dengan ungkapan salam kenal.',j:'A: 初めまして（はじめまして）。わたしは マイク・ミラーです。アメリカから 来ました（きました）。（  ）。\nB: 初めまして（はじめまして）。わたしは 佐藤（さとう）です。',o:['お休みなさい（おやすみなさい）','さようなら','どうぞよろしくお願いします（おねがいします）','ありがとうございます'],k:2,e:['ucapan selamat tidur/malam, tidak cocok untuk perkenalan.','ucapan perpisahan saat hendak berpisah.','ungkapan penutup standar perkenalan diri ("Salam kenal").','ucapan terima kasih, bukan penutup perkenalan.']},
+{s:'Bagian 1: Dialog Situasi Harian',t:'Kata Tanya Orang Bentuk Sopan (Bab 1)',i:'Sdr. Miller sedang berbicara dengan Sdr. Sato. Ia ingin menanyakan siapa tamu yang ada di sana dengan bentuk sopan.',j:'A: あの方（かた）は （  ）ですか。\nB: ワットさんです。さくら大学（だいがく）の 教師（きょうし）です。',o:['どなた','だれ','おいくつ','何歳（なんさい）'],k:0,e:['pasangan sopan dari あの方（かた） untuk menanyakan "siapa".','bentuk biasa, tidak sopan dipasangkan dengan あの方（かた）.','menanyakan umur (bentuk sopan), padahal jawabannya menyebutkan nama orang.','menanyakan umur (bentuk biasa), bukan nama orang.']},
+{s:'Bagian 1: Dialog Situasi Harian',t:'Ungkapan Permisi Bertanya Nama (Bab 1)',i:'Di meja resepsionis, Sdr. Sato belum mengetahui nama tamu yang baru datang, lalu ia bertanya dengan sopan.',j:'A: （  ）、お名前（おなまえ）は？\nB: マイク・ミラーです。',o:['ありがとうございます','失礼（しつれい）ですが','さようなら','よろしくお願いします（おねがいします）'],k:1,e:['ucapan terima kasih, tidak dipakai sebagai pembuka saat menanyakan nama.','ungkapan sopan "Permisi/maaf, boleh tahu namanya?".','ucapan perpisahan.','ucapan salam kenal di akhir perkenalan.']},
+{s:'Bagian 1: Dialog Situasi Harian',t:'Jawaban Negatif Kalimat Tanya (Bab 1)',i:'Sdr. Suzuki mengira Sdr. Santos mahasiswa, padahal ia pegawai perusahaan. Pilih jawaban B yang paling tepat.',j:'A: サントスさんは 学生（がくせい）ですか。\nB: （  ）。会社員（かいしゃいん）です。',o:['はい、学生（がくせい）じゃありません','はい、学生（がくせい）です','いいえ、学生（がくせい）です','いいえ、学生（がくせい）じゃありません'],k:3,e:['はい (ya) bertentangan dengan kalimat negatif じゃありません。','bertentangan dengan kalimat berikutnya (会社員です / pegawai perusahaan).','いいえ (bukan) tidak boleh diikuti kalimat positif 学生です。','jawaban negatif yang konsisten dengan 会社員です。']},
+{s:'Bagian 1: Dialog Situasi Harian',t:'Memperkenalkan Orang Lain (Bab 1)',i:'Sdr. Yamada ingin memperkenalkan Sdr. Miller kepada Sdr. Sato saat mereka bertemu pertama kali.',j:'A: 佐藤（さとう）さん、（  ） マイク・ミラーさんです。\nB: 初めまして（はじめまして）。佐藤（さとう）です。',o:['わたしは','あなたは','こちらは','佐藤（さとう）さんは'],k:2,e:['artinya "saya", tidak cocok dipakai untuk memperkenalkan orang lain (Sdr. Miller).','artinya "Anda", bukan untuk memperkenalkan pihak ketiga kepada Sdr. Sato.','pola 「こちらは～さんです」 dipakai untuk memperkenalkan seseorang secara sopan.','Sdr. Sato adalah lawan bicaranya, bukan orang yang diperkenalkan.']},
+{s:'Bagian 1: Dialog Situasi Harian',t:'教師 vs 先生 untuk Diri Sendiri (Bab 1)',i:'Sdr. Watt sedang ditanya apakah ia mahasiswa. Ia menjawab bahwa dirinya adalah guru/dosen di Universitas Sakura.',j:'A: ワットさんは 学生（がくせい）ですか。\nB: いいえ、わたしは さくら大学（だいがく）の （  ）です。',o:['先生（せんせい）','教師（きょうし）','学生（がくせい）','医者（いしゃ）'],k:1,e:['先生 dipakai untuk memanggil/menyebut guru orang lain, bukan untuk profesi diri sendiri.','教師 adalah kata profesi guru/dosen yang dipakai saat menyebut pekerjaan diri sendiri.','bertentangan dengan jawaban いいえ atas pertanyaan "Apakah mahasiswa?".','artinya "dokter", tidak sesuai konteks soal yang menyatakan guru/dosen.']},
+{s:'Bagian 1: Dialog Situasi Harian',t:'Pola ～から来ました (Bab 1)',i:'Sdr. Karina berasal dari Indonesia. Ia membenarkan pertanyaan Sdr. Sato dan menyebutkan negara asalnya.',j:'A: カリナさんは インドネシア人（じん）ですか。\nB: はい、（  ）から 来ました（きました）。',o:['インドネシア人（じん）','タイ','インド','インドネシア'],k:3,e:['sebelum から来ました harus nama negara/tempat, bukan kewarganegaraan (～人).','artinya Thailand, tidak sesuai pertanyaan (インドネシア人ですか).','artinya India, tidak sesuai dengan Indonesia.','nama negara diikuti から来ました ("berasal dari Indonesia").']},
+{s:'Bagian 1: Dialog Situasi Harian',t:'Kata Tanya Umur (Bab 1)',i:'Sdr. Sato bertanya mengenai umur anak perempuan keluarga Santos (Teresa). Pilih kata tanya yang tepat.',j:'A: テレーザちゃんは （  ）ですか。\nB: 9歳（きゅうさい）です。',o:['何歳（なんさい）','どなた','だれ','あの方（かた）'],k:0,e:['kata tanya umur yang pas untuk anak-anak (テレーザちゃん), jawabannya 9歳です。','menanyakan "siapa" (sopan), bukan umur.','menanyakan "siapa", bukan umur.','bukan kata tanya, artinya "beliau itu".']},
+{s:'Bagian 2: Bunpō & Kotoba Kontekstual',t:'Partikel も "juga" (Bab 1)',i:'Kalimat berikut menjelaskan bahwa Sdr. Miller dan Sdr. Gupta sama-sama pegawai perusahaan.',j:'ミラーさんは 会社員（かいしゃいん）です。グプタさん （  ） 会社員（かいしゃいん）です。',o:['は','も','の','か'],k:1,e:['tidak menunjukkan makna "juga" untuk predikat yang sama (会社員です).','partikel も menggantikan は saat predikatnya sama persis dengan kalimat sebelumnya ("juga").','partikel の menghubungkan dua kata benda (kepemilikan/instansi), bukan penanda subjek.','partikel か diletakkan di akhir kalimat tanya, bukan di tengah setelah subjek.']},
+{s:'Bagian 2: Bunpō & Kotoba Kontekstual',t:'Partikel の Penunjuk Instansi (Bab 1)',i:'Kalimat berikut menjelaskan bahwa Sdr. Wang adalah dokter di Rumah Sakit Kobe.',j:'ワンさんは 神戸病院（こうべびょういん） （  ） 医者（いしゃ）です。',o:['は','も','の','か'],k:2,e:['partikel は sudah dipakai setelah ワンさん sebagai topik kalimat.','tidak tepat diletakkan di antara nama tempat kerja (神戸病院) dan profesi (医者).','pola 「KB1 の KB2」 menghubungkan instansi/tempat kerja dengan profesi.','partikel か adalah penanda kalimat tanya di akhir kalimat.']},
+{s:'Bagian 2: Bunpō & Kotoba Kontekstual',t:'Partikel は Penanda Topik (Bab 1)',i:'Sdr. Miller memperkenalkan kewarganegaraannya kepada lawan bicara.',j:'わたし （  ） アメリカ人（じん）です。',o:['は','の','も','か'],k:0,e:['pola dasar 「KB1はKB2です」 memakai は untuk menandai topik kalimat (わたし).','tidak dipakai setelah わたし sebelum langsung kewarganegaraan tanpa kata benda kepemilikan.','artinya "juga", padahal tidak ada kalimat sebelumnya yang menyebutkan orang Amerika.','partikel tanya, diletakkan di akhir kalimat.']},
+{s:'Bagian 2: Bunpō & Kotoba Kontekstual',t:'Pola Kalimat Negatif じゃありません (Bab 1)',i:'Kalimat berikut menyatakan bahwa Sdr. Lee bukan pegawai bank, melainkan peneliti.',j:'イーさんは 銀行員（ぎんこういん） （  ）。研究者（けんきゅうしゃ）です。',o:['です','ですか','から 来ました（きました）','じゃありません'],k:3,e:['kalimat positif akan bertentangan dengan kalimat berikutnya (研究者です / peneliti).','membuat kalimat menjadi pertanyaan, tidak sesuai konteks pernyataan.','dipakai untuk nama negara/asal, bukan profesi (銀行員).','bentuk negatif dari です untuk menyatakan "bukan pegawai bank".']},
+{s:'Bagian 2: Bunpō & Kotoba Kontekstual',t:'社員 vs 会社員 (Bab 1)',i:'Kalimat berikut menyatakan bahwa Sdr. Schmidt adalah karyawan dari perusahaan Power Denki.',j:'シュミットさんは パワー電気（でんき）の （  ）です。',o:['社員（しゃいん）','会社員（かいしゃいん）','大学（だいがく）','病院（びょういん）'],k:0,e:['saat nama perusahaan disebutkan (パワー電気の), dipakai 社員.','dipakai secara umum tanpa menyebut nama perusahaan spesifik sebelumnya.','artinya "universitas", tidak tepat untuk menjelaskan profesi Sdr. Schmidt.','artinya "rumah sakit", bukan profesi orang.']},
+{s:'Bagian 2: Bunpō & Kotoba Kontekstual',t:'Partikel Tanya か (Bab 1)',i:'Sdr. Tanaka ingin bertanya kepada Sdr. Yamada apakah Sdr. Wang adalah seorang dokter.',j:'ワンさんは 医者（いしゃ）です （  ）。',o:['は','か','も','の'],k:1,e:['は adalah penanda topik, tidak diletakkan di akhir kalimat sesudah です。','menambahkan か di akhir kalimat (ですか) mengubah pernyataan menjadi kalimat tanya.','artinya "juga", tidak diletakkan sesudah です。','tidak berfungsi sebagai penanda kalimat tanya sopan dalam pola です + か.']},
+{s:'Bagian 3: Dokkai Mini',t:'Dokkai Kartu Profil Mike Miller',i:'Bacalah kartu profil singkat berikut.',j:'マイク・ミラー\nわたしは IMCの 社員（しゃいん）です。\nアメリカ人（じん）です。\n28歳（にじゅうはっさい）です。',a:'Berdasarkan kartu profil di atas, dari mana asal negara Mike Miller dan berapa umurnya?',o:['Orang Inggris, berumur 28 tahun.','Orang Amerika, berumur 38 tahun.','Orang Amerika, berumur 28 tahun.','Orang Amerika, berumur 29 tahun.'],k:2,e:['tertulis アメリカ人 (orang Amerika), bukan orang Inggris.','umur tertulis 28歳 (28 tahun), bukan 38 tahun.','tertulis langsung アメリカ人です dan 28歳です。','umur tertulis 28歳, bukan 29 tahun.']},
+{s:'Bagian 3: Dokkai Mini',t:'Dokkai Catatan Sdr. Wang',i:'Bacalah catatan perkenalan singkat berikut.',j:'初めまして（はじめまして）。ワンです。\n中国（ちゅうごく）から 来ました（きました）。\n銀行員（ぎんこういん）じゃありません。\n神戸病院（こうべびょういん）の 医者（いしゃ）です。',a:'Berdasarkan catatan di atas, apa pekerjaan Sdr. Wang dan di mana tempat ia bekerja?',o:['Pegawai bank di Bank Kobe.','Peneliti di Rumah Sakit Kobe.','Dokter di Universitas Fuji.','Dokter di Rumah Sakit Kobe.'],k:3,e:['tertulis 銀行員じゃありません (bukan pegawai bank).','pekerjaannya adalah dokter (医者), bukan peneliti.','tempat kerjanya adalah Rumah Sakit Kobe (神戸病院), bukan Universitas Fuji.','tertulis langsung 神戸病院の医者です。']},
+{s:'Bagian 3: Dokkai Mini',t:'Dokkai Percakapan Sdr. Lee',i:'Bacalah percakapan perkenalan berikut.',j:'山田（やまだ）: 佐藤（さとう）さん、こちらは イーさんです。\nイー: 初めまして（はじめまして）。イーです。韓国（かんこく）から 来ました（きました）。\n佐藤（さとう）: 佐藤（さとう）です。イーさんは 会社員（かいしゃいん）ですか。\nイー: いいえ、AKCの 研究者（けんきゅうしゃ）です。',a:'Berdasarkan percakapan di atas, dari negara mana Sdr. Lee berasal dan apa pekerjaannya?',o:['Berasal dari Korea Selatan, peneliti di AKC.','Berasal dari Cina, peneliti di AKC.','Berasal dari Korea Selatan, karyawan perusahaan IMC.','Berasal dari Korea Selatan, dokter di Rumah Sakit Kobe.'],k:0,e:['tertulis 韓国から来ました (Korea Selatan) dan AKCの研究者です (peneliti di AKC).','berasal dari Korea Selatan (韓国), bukan Cina.','pekerjaannya peneliti di AKC, bukan karyawan IMC.','tidak disebutkan dokter maupun Rumah Sakit Kobe.']},
+{s:'Bagian 3: Dokkai Mini',t:'Dokkai Daftar Pegawai IMC',i:'Bacalah catatan daftar pegawai berikut.',j:'グプタさんは インド人（じん）です。\nIMCの 社員（しゃいん）です。\nミラーさんも IMCの 社員（しゃいん）です。\nミラーさんは アメリカ人（じん）です。',a:'Berdasarkan catatan di atas, siapa yang bekerja sebagai karyawan perusahaan IMC?',o:['Hanya Sdr. Gupta saja.','Hanya Sdr. Miller saja.','Sdr. Gupta dan Sdr. Miller.','Sdr. Gupta dan Sdr. Santos.'],k:2,e:['Sdr. Miller juga disebutkan bekerja di IMC (ミラーさんもIMCの社員です).','Sdr. Gupta juga karyawan IMC.','kedua kalimat menyatakan Gupta dan Miller sama-sama karyawan IMC (memakai partikel も).','nama Sdr. Santos tidak ada di dalam catatan.']},
+{s:'Bagian 3: Dokkai Mini',t:'Dokkai Percakapan Sdr. Watt',i:'Bacalah percakapan singkat berikut.',j:'ミラー: あの方（かた）は どなたですか。\n鈴木（すずき）: ワットさんです。\nミラー: ワットさんは 会社員（かいしゃいん）ですか。\n鈴木（すずき）: いいえ、さくら大学（だいがく）の 教師（きょうし）です。イギリス人（じん）です。',a:'Berdasarkan percakapan di atas, informasi manakah yang sesuai mengenai Sdr. Watt?',o:['Karyawan perusahaan dari Inggris.','Dosen di Universitas Sakura dari Inggris.','Dosen di Universitas Fuji dari Inggris.','Dokter di Universitas Sakura dari Amerika.'],k:1,e:['dijawab いいえ atas pertanyaan apakah karyawan perusahaan (会社員ですか).','tertulis さくら大学の教師です dan イギリス人です (dosen di Universitas Sakura dari Inggris).','universitasnya adalah Universitas Sakura, bukan Universitas Fuji.','pekerjaannya dosen dari Inggris, bukan dokter dari Amerika.']},
+{s:'Bagian 3: Dokkai Mini',t:'Dokkai Daftar Profil',i:'Bacalah daftar profil singkat berikut.',j:'カリナさんは 富士大学（ふじだいがく）の 学生（がくせい）です。\nインドネシア人（じん）です。24歳（にじゅうよんさい）です。\nテレーザちゃんは ブラジル人（じん）です。9歳（きゅうさい）です。\nタワポンさんは タイ人（じん）です。21歳（にじゅういっさい）です。',a:'Berdasarkan catatan di atas, siapakah yang berasal dari Brasil dan berapa umurnya?',o:['Karina, berumur 24 tahun.','Thawaphon, berumur 21 tahun.','Teresa, berumur 24 tahun.','Teresa, berumur 9 tahun.'],k:3,e:['Karina berasal dari Indonesia (インドネシア人), bukan Brasil.','Thawaphon berasal dari Thailand (タイ人), bukan Brasil.','umur 24 tahun adalah umur Karina, bukan Teresa.','tertulis langsung テレーザちゃんはブラジル人です。9歳です。']}
+];
+var st=load();
+function def(){return{mode:'latihan',hideFuri:false,idx:0,al:{},as:{},sub:false,best:null,onlyWrong:false}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);return Object.assign(def(),p)}}catch(e){}return def()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fmt(s){return esc(s).replace(/[（(]([\u3040-\u309Fー]+)[）)]/g,'<span class="furi">（$1）</span>').replace(/\n/g,'<br>')}
+function curAns(){return st.mode==='latihan'?st.al:st.as}
+function countAns(map){return Object.keys(map).length}
+function countOk(map){var c=0;for(var k in map){if(Q[k]&&map[k]===Q[k].k)c++}return c}
+function expHTML(q,qi,picked){
+var ok=(picked===q.k);
+var h='<div class="exp"><p class="exp-h '+(ok?'ok':'no')+'">'+(ok?'Benar! ':'Salah — ')+'Kunci: '+L[q.k]+' · '+esc(q.t)+'</p><div class="exp-list">';
+for(var i=0;i<4;i++){
+var isK=(i===q.k);
+var cls=isK?'ok':(i===picked?'no':'');
+h+='<div class="exp-row '+cls+'"><b>'+L[i]+'.</b><span class="tag '+(isK?'ok':'no')+'">'+(isK?'Benar':'Salah')+'</span>'+fmt(q.e[i])+'</div>';
+}
+return h+'</div></div>';
+}
+function render(){
+document.body.classList.toggle('hide-furi',!!st.hideFuri);
+var app=document.getElementById('app');
+var isLat=st.mode==='latihan';
+var map=curAns();
+var done=countAns(map);
+var okc=countOk(map);
+var pct=Math.round((done/Q.length)*100);
+var h='<header><h1>Latihan Soal Bahasa Jepang — Bab 1</h1><p>Gaya JFT-Basic A2 · Minna no Nihongo I (20 Soal, A–D)</p>';
+h+='<div class="bar">';
+h+='<button class="btn '+(isLat?'on':'')+'" data-act="mode" data-v="latihan">Mode Latihan</button>';
+h+='<button class="btn '+(!isLat?'on':'')+'" data-act="mode" data-v="simulasi">Mode Simulasi</button>';
+h+='<span class="spacer"></span>';
+h+='<button class="btn '+(st.hideFuri?'on':'')+'" data-act="furi">'+(st.hideFuri?'Tampilkan Furigana':'Sembunyikan Furigana')+'</button>';
+h+='<button class="btn danger" data-act="reset">Reset</button>';
+h+='</div></header>';
+if(!isLat&&st.sub){
+var sc=countOk(st.as);
+var sp=Math.round((sc/Q.length)*100);
+h+='<div class="card scorebox"><div class="big">'+sc+' / '+Q.length+' ('+sp+'%)</div><p>Hasil Simulasi'+(st.best!==null?' · Rekor terbaik: <b>'+st.best+'/'+Q.length+'</b>':'')+'</p>';
+h+='<div class="bar" style="justify-content:center;margin-top:12px">';
+h+='<button class="btn '+(!st.onlyWrong?'on':'')+'" data-act="flt" data-v="0">Semua Soal (20)</button>';
+h+='<button class="btn '+(st.onlyWrong?'on':'')+'" data-act="flt" data-v="1">Yang Salah ('+(Q.length-sc)+')</button>';
+h+='<button class="btn primary" data-act="reset">Ulangi Simulasi</button></div></div>';
+var shown=0;
+for(var i=0;i<Q.length;i++){
+var pk=st.as[i];
+if(st.onlyWrong&&pk===Q[i].k)continue;
+shown++;
+h+=cardHTML(i,pk,true);
+}
+if(!shown)h+='<div class="card" style="text-align:center;color:var(--ok);font-weight:600">Semua jawaban benar!</div>';
+h+='<p class="note">Progres &amp; skor tersimpan lokal di perangkat ini saja (tidak terlihat orang lain).</p>';
+app.innerHTML=h;return;
+}
+h+='<div class="stats"><span>Terjawab: <b>'+done+'/20</b></span>';
+if(isLat)h+='<span>Benar: <b>'+okc+'</b></span>';
+if(st.best!==null)h+='<span>Rekor Simulasi: <b>'+st.best+'/20</b></span>';
+h+='</div><div class="prog"><i style="width:'+pct+'%"></i></div>';
+h+='<div class="navgrid">';
+for(var n=0;n<Q.length;n++){
+var c='dot';
+if(n===st.idx)c+=' cur';
+if(map[n]!==undefined){c+=isLat?(map[n]===Q[n].k?' ok':' no'):' ans'}
+h+='<button class="'+c+'" data-act="go" data-v="'+n+'">'+(n+1)+'</button>';
+}
+h+='</div>';
+var pk=map[st.idx];
+h+=cardHTML(st.idx,pk,isLat&&pk!==undefined);
+h+='<div class="card footnav">';
+h+='<button class="btn" data-act="prev" '+(st.idx===0?'disabled':'')+'>← Sebelumnya</button>';
+if(!isLat&&!st.sub)h+='<button class="btn primary" data-act="submit">Selesai &amp; Nilai ('+done+'/20)</button>';
+h+='<button class="btn '+(isLat?'primary':'')+'" data-act="next" '+(st.idx===Q.length-1?'disabled':'')+'>Berikutnya →</button>';
+h+='</div>';
+h+='<p class="note">Progres &amp; skor tersimpan lokal di perangkat ini saja (tidak terlihat orang lain).</p>';
+app.innerHTML=h;
+}
+function cardHTML(i,pk,reveal){
+var q=Q[i];
+var h='<div class="card"><span class="sec">'+esc(q.s)+'</span><div class="qnum">Soal '+(i+1)+' dari '+Q.length+'</div>';
+h+='<p class="intro">'+fmt(q.i)+'</p>';
+h+='<div class="jp">'+fmt(q.j)+'</div>';
+if(q.a)h+='<p class="ask">'+fmt(q.a)+'</p>';
+h+='<div class="opts">';
+for(var j=0;j<4;j++){
+var c='opt';
+if(reveal){if(j===q.k)c+=' ok';else if(j===pk)c+=' no'}
+else if(j===pk)c+=' sel';
+h+='<button class="'+c+'" data-act="pick" data-q="'+i+'" data-o="'+j+'" '+(reveal?'disabled':'')+'><span class="lbl">'+L[j]+'</span><span>'+fmt(q.o[j])+'</span></button>';
+}
+h+='</div>'+(reveal?expHTML(q,i,pk):'')+'</div>';
+return h;
+}
+document.getElementById('app').addEventListener('click',function(ev){
+var b=ev.target.closest('button[data-act]');
+if(!b||b.disabled)return;
+var a=b.dataset.act;
+if(a==='mode'){st.mode=b.dataset.v;save();render()}
+else if(a==='furi'){st.hideFuri=!st.hideFuri;save();render()}
+else if(a==='go'){st.idx=+b.dataset.v;save();render();window.scrollTo(0,0)}
+else if(a==='prev'&&st.idx>0){st.idx--;save();render()}
+else if(a==='next'&&st.idx<Q.length-1){st.idx++;save();render()}
+else if(a==='flt'){st.onlyWrong=b.dataset.v==='1';save();render()}
+else if(a==='pick'){
+var qi=+b.dataset.q,oi=+b.dataset.o;
+if(st.mode==='latihan'){if(st.al[qi]!==undefined)return;st.al[qi]=oi}
+else{if(st.sub)return;st.as[qi]=oi}
+save();render();
+}else if(a==='submit'){
+var d=countAns(st.as);
+if(d<Q.length&&!confirm('Masih ada '+(Q.length-d)+' soal belum dijawab. Tetap kumpulkan sekarang?'))return;
+st.sub=true;st.onlyWrong=false;
+var sc=countOk(st.as);
+if(st.best===null||sc>st.best)st.best=sc;
+save();render();window.scrollTo(0,0);
+}else if(a==='reset'){
+var lbl=st.mode==='latihan'?'Mode Latihan':'Mode Simulasi';
+if(!confirm('Reset semua jawaban di '+lbl+'?'))return;
+if(st.mode==='latihan'){st.al={};st.idx=0}
+else{st.as={};st.sub=false;st.onlyWrong=false;st.idx=0}
+save();render();window.scrollTo(0,0);
+}
+});
+render();
+})();
+</script>
+</body>
+</html>
