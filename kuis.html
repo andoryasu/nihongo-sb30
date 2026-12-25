@@ -35,7 +35,8 @@ header p{margin:0;color:var(--mu);font-size:.82rem}
 .dot.ans{background:var(--selbg);border-color:var(--sel);color:var(--sel)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:10px}
 .sec{display:inline-block;font-size:.75rem;font-weight:700;color:var(--pr);background:var(--prbg);padding:3px 8px;border-radius:6px;margin-bottom:8px}
-.qnum{font-size:.85rem;color:var(--mu);margin-bottom:6px;font-weight:600}
+.qnum{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:.85rem;color:var(--mu);margin-bottom:6px;font-weight:600}
+.orig{font-size:.72rem;font-weight:600;color:var(--mu);background:var(--bg);border:1px solid var(--bd);padding:1px 7px;border-radius:99px}
 .intro{margin:0 0 10px;font-size:.95rem}
 .jp{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:1.05rem;line-height:1.75;margin:0 0 10px;word-break:break-word}
 .ask{margin:0 0 12px;font-weight:600;font-size:.95rem}
@@ -106,38 +107,83 @@ var titleTxt='Latihan Soal Bahasa Jepang — Bab '+D.bab;
 var subTxt=(D.judul?D.judul+' · ':'')+(D.subjudul||'Gaya JFT-Basic A2 · Minna no Nihongo I')+' ('+Q.length+' Soal, A–D)';
 document.title='Bab '+D.bab+(D.judul?': '+D.judul:'')+' — Kuis SB30';
 var st=load();
+ensureOrders();
 if(st.idx<0||st.idx>=Q.length)st.idx=0;
-function def(){return{mode:'latihan',hideFuri:false,idx:0,al:{},as:{},sub:false,best:null,onlyWrong:false}}
+function def(){return{mode:'latihan',hideFuri:false,idx:0,al:{},as:{},sub:false,best:null,onlyWrong:false,shuffled:false,qOrder:null,oOrder:null}}
 function load(){try{var r=localStorage.getItem(KEY);if(r){var p=JSON.parse(r);return Object.assign(def(),p)}}catch(e){}return def()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function isValidPerm(arr,len){
+if(!Array.isArray(arr)||arr.length!==len)return false;
+var seen={};
+for(var i=0;i<len;i++){
+var v=arr[i];
+if(typeof v!=='number'||v%1!==0||v<0||v>=len||seen[v])return false;
+seen[v]=true;
+}
+return true;
+}
+function ensureOrders(){
+if(!st.shuffled)return;
+var okQ=isValidPerm(st.qOrder,Q.length);
+var okO=Array.isArray(st.oOrder)&&st.oOrder.length===Q.length;
+if(okO){
+for(var i=0;i<Q.length;i++){
+if(!isValidPerm(st.oOrder[i],Q[i].o.length)){okO=false;break}
+}
+}
+if(!okQ||!okO){st.shuffled=false;st.qOrder=null;st.oOrder=null}
+}
+function fisherYates(len){
+var a=[];
+for(var i=0;i<len;i++)a.push(i);
+for(var i=len-1;i>0;i--){
+var j=Math.floor(Math.random()*(i+1));
+var tmp=a[i];a[i]=a[j];a[j]=tmp;
+}
+return a;
+}
+function makeShuffle(){
+st.qOrder=fisherYates(Q.length);
+st.oOrder=[];
+for(var i=0;i<Q.length;i++)st.oOrder.push(fisherYates(Q[i].o.length));
+st.shuffled=true;
+}
+function qIdxAt(pos){return st.shuffled&&st.qOrder?st.qOrder[pos]:pos}
+function oIdxAt(qi,di){return st.shuffled&&st.oOrder&&st.oOrder[qi]?st.oOrder[qi][di]:di}
 function fmt(s){return esc(s).replace(/[（(]([\u3040-\u309Fー]+)[）)]/g,'<span class="furi">（$1）</span>').replace(/\n/g,'<br>')}
 function curAns(){return st.mode==='latihan'?st.al:st.as}
 function countAns(map){var c=0;for(var k in map){if(Q[k])c++}return c}
 function countOk(map){var c=0;for(var k in map){if(Q[k]&&map[k]===Q[k].k)c++}return c}
-function expHTML(q,picked){
+function expHTML(q,qi,picked){
 var ok=(picked===q.k);
-var h='<div class="exp"><p class="exp-h '+(ok?'ok':'no')+'">'+(ok?'Benar! ':'Salah — ')+'Kunci: '+L[q.k]+' · '+esc(q.t)+'</p><div class="exp-list">';
-for(var i=0;i<4;i++){
-var isK=(i===q.k);
-var cls=isK?'ok':(i===picked?'no':'');
-h+='<div class="exp-row '+cls+'"><b>'+L[i]+'.</b><span class="tag '+(isK?'ok':'no')+'">'+(isK?'Benar':'Salah')+'</span>'+fmt(q.e[i])+'</div>';
+var kDisp=q.k;
+for(var d=0;d<q.o.length;d++){if(oIdxAt(qi,d)===q.k){kDisp=d;break}}
+var h='<div class="exp"><p class="exp-h '+(ok?'ok':'no')+'">'+(ok?'Benar! ':'Salah — ')+'Kunci: '+L[kDisp]+' · '+esc(q.t)+'</p><div class="exp-list">';
+for(var di=0;di<q.o.length;di++){
+var oi=oIdxAt(qi,di);
+var isK=(oi===q.k);
+var cls=isK?'ok':(oi===picked?'no':'');
+h+='<div class="exp-row '+cls+'"><b>'+L[di]+'.</b><span class="tag '+(isK?'ok':'no')+'">'+(isK?'Benar':'Salah')+'</span>'+fmt(q.e[oi])+'</div>';
 }
 return h+'</div></div>';
 }
-function cardHTML(i,pk,reveal){
-var q=Q[i];
-var h='<div class="card"><span class="sec">'+esc(q.s)+'</span><div class="qnum">Soal '+(i+1)+' dari '+Q.length+'</div>';
+function cardHTML(pos,reveal){
+var qi=qIdxAt(pos);
+var q=Q[qi];
+var pk=curAns()[qi];
+var h='<div class="card"><span class="sec">'+esc(q.s)+'</span><div class="qnum">Soal '+(pos+1)+' dari '+Q.length+(st.shuffled?'<span class="orig">Asli: No. '+(qi+1)+'</span>':'')+'</div>';
 h+='<p class="intro">'+fmt(q.i)+'</p>';
 h+='<div class="jp">'+fmt(q.j)+'</div>';
 if(q.a)h+='<p class="ask">'+fmt(q.a)+'</p>';
 h+='<div class="opts">';
-for(var j=0;j<4;j++){
+for(var di=0;di<q.o.length;di++){
+var oi=oIdxAt(qi,di);
 var c='opt';
-if(reveal){if(j===q.k)c+=' ok';else if(j===pk)c+=' no'}
-else if(j===pk)c+=' sel';
-h+='<button class="'+c+'" data-act="pick" data-q="'+i+'" data-o="'+j+'" '+(reveal?'disabled':'')+'><span class="lbl">'+L[j]+'</span><span>'+fmt(q.o[j])+'</span></button>';
+if(reveal){if(oi===q.k)c+=' ok';else if(oi===pk)c+=' no'}
+else if(oi===pk)c+=' sel';
+h+='<button class="'+c+'" data-act="pick" data-q="'+qi+'" data-o="'+oi+'" '+(reveal?'disabled':'')+'><span class="lbl">'+L[di]+'</span><span>'+fmt(q.o[oi])+'</span></button>';
 }
-h+='</div>'+(reveal?expHTML(q,pk):'')+'</div>';
+h+='</div>'+(reveal?expHTML(q,qi,pk):'')+'</div>';
 return h;
 }
 function render(){
@@ -154,7 +200,12 @@ h+='<button class="btn '+(isLat?'on':'')+'" data-act="mode" data-v="latihan">Mod
 h+='<button class="btn '+(!isLat?'on':'')+'" data-act="mode" data-v="simulasi">Mode Simulasi</button>';
 h+='<span class="spacer"></span>';
 h+='<button class="btn '+(st.hideFuri?'on':'')+'" data-act="furi">'+(st.hideFuri?'Tampilkan Furigana':'Sembunyikan Furigana')+'</button>';
-h+='<button class="btn danger" data-act="reset">Reset</button>';
+h+='</div>';
+h+='<div class="bar" style="margin-top:6px">';
+h+='<button class="btn sm '+(st.shuffled?'on':'')+'" data-act="shuffle">'+(st.shuffled?'Acak Ulang':'Acak Soal &amp; Opsi')+'</button>';
+if(st.shuffled)h+='<button class="btn sm" data-act="unshuffle">Urutan Asli</button>';
+h+='<span class="spacer"></span>';
+h+='<button class="btn sm danger" data-act="reset">Reset</button>';
 h+='</div></header>';
 if(!isLat&&st.sub){
 var sr=countOk(st.as);
@@ -163,13 +214,15 @@ h+='<div class="card scorebox"><div class="big">'+sr+' / '+Q.length+' ('+sp+'%)<
 h+='<div class="bar" style="justify-content:center;margin-top:12px">';
 h+='<button class="btn '+(!st.onlyWrong?'on':'')+'" data-act="flt" data-v="0">Semua Soal ('+Q.length+')</button>';
 h+='<button class="btn '+(st.onlyWrong?'on':'')+'" data-act="flt" data-v="1">Yang Salah ('+(Q.length-sr)+')</button>';
-h+='<button class="btn primary" data-act="reset">Ulangi Simulasi</button></div></div>';
+h+='<button class="btn primary" data-act="reset">Ulangi Simulasi</button>';
+h+='<button class="btn" data-act="shuffle">Acak Ulang</button></div></div>';
 var shown=0;
-for(var i=0;i<Q.length;i++){
-var pk=st.as[i];
-if(st.onlyWrong&&pk===Q[i].k)continue;
+for(var pos=0;pos<Q.length;pos++){
+var qi=qIdxAt(pos);
+var pk=st.as[qi];
+if(st.onlyWrong&&pk===Q[qi].k)continue;
 shown++;
-h+=cardHTML(i,pk,true);
+h+=cardHTML(pos,true);
 }
 if(!shown)h+='<div class="card" style="text-align:center;color:var(--ok);font-weight:600">Semua jawaban benar!</div>';
 h+='<p class="note">Progres &amp; skor tersimpan lokal di perangkat ini saja (tidak terlihat orang lain).</p>';
@@ -177,18 +230,20 @@ app.innerHTML=h;return;
 }
 h+='<div class="stats"><span>Terjawab: <b>'+done+'/'+Q.length+'</b></span>';
 if(isLat)h+='<span>Benar: <b>'+okc+'</b></span>';
+if(st.shuffled)h+='<span>Urutan: <b>Acak</b></span>';
 if(st.best!==null)h+='<span>Rekor Simulasi: <b>'+st.best+'/'+Q.length+'</b></span>';
 h+='</div><div class="prog"><i style="width:'+pct+'%"></i></div>';
 h+='<div class="navgrid">';
-for(var n=0;n<Q.length;n++){
+for(var pos=0;pos<Q.length;pos++){
+var qi=qIdxAt(pos);
 var c='dot';
-if(n===st.idx)c+=' cur';
-if(map[n]!==undefined){c+=isLat?(map[n]===Q[n].k?' ok':' no'):' ans'}
-h+='<button class="'+c+'" data-act="go" data-v="'+n+'">'+(n+1)+'</button>';
+if(pos===st.idx)c+=' cur';
+if(map[qi]!==undefined){c+=isLat?(map[qi]===Q[qi].k?' ok':' no'):' ans'}
+h+='<button class="'+c+'" data-act="go" data-v="'+pos+'">'+(pos+1)+'</button>';
 }
 h+='</div>';
-var pk=map[st.idx];
-h+=cardHTML(st.idx,pk,isLat&&pk!==undefined);
+var curQi=qIdxAt(st.idx);
+h+=cardHTML(st.idx,isLat&&map[curQi]!==undefined);
 h+='<div class="card footnav">';
 h+='<button class="btn" data-act="prev" '+(st.idx===0?'disabled':'')+'>← Sebelumnya</button>';
 if(!isLat&&!st.sub)h+='<button class="btn primary" data-act="submit">Selesai &amp; Nilai ('+done+'/'+Q.length+')</button>';
@@ -218,6 +273,22 @@ if(d<Q.length&&!confirm('Masih ada '+(Q.length-d)+' soal belum dijawab. Tetap ku
 st.sub=true;st.onlyWrong=false;
 var sr=countOk(st.as);
 if(st.best===null||sr>st.best)st.best=sr;
+save();render();window.scrollTo(0,0);
+}else if(a==='shuffle'){
+var d=countAns(curAns());
+var lbl=st.mode==='latihan'?'Mode Latihan':'Mode Simulasi';
+if((d>0||(st.mode!=='latihan'&&st.sub))&&!confirm('Acak ulang soal dan pilihan akan mereset jawaban di '+lbl+' (rekor simulasi tetap aman). Lanjutkan?'))return;
+makeShuffle();
+if(st.mode==='latihan'){st.al={};st.idx=0}
+else{st.as={};st.sub=false;st.onlyWrong=false;st.idx=0}
+save();render();window.scrollTo(0,0);
+}else if(a==='unshuffle'){
+var d=countAns(curAns());
+var lbl=st.mode==='latihan'?'Mode Latihan':'Mode Simulasi';
+if((d>0||(st.mode!=='latihan'&&st.sub))&&!confirm('Kembali ke urutan asli akan mereset jawaban di '+lbl+' (rekor simulasi tetap aman). Lanjutkan?'))return;
+st.shuffled=false;st.qOrder=null;st.oOrder=null;
+if(st.mode==='latihan'){st.al={};st.idx=0}
+else{st.as={};st.sub=false;st.onlyWrong=false;st.idx=0}
 save();render();window.scrollTo(0,0);
 }else if(a==='reset'){
 var lbl=st.mode==='latihan'?'Mode Latihan':'Mode Simulasi';
