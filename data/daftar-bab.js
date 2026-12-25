@@ -3,5 +3,6 @@ window.DAFTAR_BAB = [
   { bab: 2, judul: 'Benda di Sekitar Kita', jumlahSoal: 20, file: 'data/bab02.js', storageKey: 'jft_bab2_state_v1' },
   { bab: 3, judul: 'Lokasi & Belanja', jumlahSoal: 20, file: 'data/bab03.js', storageKey: 'jft_bab3_state_v1' },
   { bab: 4, judul: 'Waktu, Hari & Aktivitas', jumlahSoal: 20, file: 'data/bab04.js', storageKey: 'jft_bab4_state_v1' },
-  { bab: 5, judul: 'Transportasi, Arah & Tanggal', jumlahSoal: 20, file: 'data/bab05.js', storageKey: 'jft_bab5_state_v1' }
+  { bab: 5, judul: 'Transportasi, Arah & Tanggal', jumlahSoal: 20, file: 'data/bab05.js', storageKey: 'jft_bab5_state_v1' },
+  { bab: 6, judul: 'Aktivitas Sehari-hari & Ajakan', jumlahSoal: 20, file: 'data/bab06.js', storageKey: 'jft_bab6_state_v1' }
 ];
