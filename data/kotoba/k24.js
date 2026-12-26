@@ -1,0 +1,20 @@
+window.DATA_KOTOBA = { bab: 24, judul: "Bantuan, Mengantar & Perayaan", items: [
+  {k:"",h:"くれます",r:"kuremasu",m:"Diberikan (oleh orang lain ke saya)"},
+  {k:"直します",h:"なおします",r:"naoshimasu",m:"Mengoreksi, memperbaiki"},
+  {k:"連れて行きます",h:"つれていきます",r:"tsurete ikimasu",m:"Membawa, mengajak pergi"},
+  {k:"連れて来ます",h:"つれてきます",r:"tsurete kimasu",m:"Membawa datang, mengajak datang"},
+  {k:"送ります",h:"おくります [ひとを〜]",r:"okurimasu",m:"Mengantar [orang]"},
+  {k:"紹介します",h:"しょうかいします",r:"shōkaishimasu",m:"Memperkenalkan"},
+  {k:"案内します",h:"あんないします",r:"annaishimasu",m:"Mengantarkan, memandu"},
+  {k:"説明します",h:"せつめいします",r:"setsumeishimasu",m:"Menjelaskan, menerangkan"},
+  {k:"",h:"おじいさん / おじいちゃん",r:"ojiisan / ojiichan",m:"Kakek"},
+  {k:"",h:"おばあさん / おばあちゃん",r:"obāsan / obāchan",m:"Nenek"},
+  {k:"準備",h:"じゅんび",r:"junbi",m:"Persiapan (〜をします)"},
+  {k:"引っ越し",h:"ひっこし",r:"hikkoshi",m:"Pindah rumah (〜をします)"},
+  {k:"[お]菓子",h:"[お]かし",r:"[o]kashi",m:"Kue, makanan ringan"},
+  {k:"",h:"ホームステイ",r:"hōmusutei",m:"Homestay"},
+  {k:"全部",h:"ぜんぶ",r:"zenbu",m:"Semua"},
+  {k:"自分で",h:"じぶんで",r:"jibun de",m:"Dengan sendiri"},
+  {k:"",h:"ほかに",r:"hokani",m:"Selain, yang lain"},
+  {k:"母の日",h:"ははのひ",r:"Haha no Hi",m:"Hari Ibu"}
+]};
