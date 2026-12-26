@@ -13,5 +13,10 @@ window.DAFTAR_KOTOBA = [
   { bab: 12, judul: "Perbandingan, Musim & Cuaca", file: "data/kotoba/k12.js" },
   { bab: 13, judul: "Keinginan, Tujuan & Aktivitas", file: "data/kotoba/k13.js" },
   { bab: 14, judul: "Bentuk て, Instruksi & Arah", file: "data/kotoba/k14.js" },
-  { bab: 15, judul: "Izin, Larangan & Status", file: "data/kotoba/k15.js" }
+  { bab: 15, judul: "Izin, Larangan & Status", file: "data/kotoba/k15.js" },
+  { bab: 16, judul: "Anggota Tubuh, ATM & Cara", file: "data/kotoba/k16.js" },
+  { bab: 17, judul: "Kewajiban, Larangan & Kesehatan", file: "data/kotoba/k17.js" },
+  { bab: 18, judul: "Kemampuan, Hobi & Sebelum ~", file: "data/kotoba/k18.js" },
+  { bab: 19, judul: "Pengalaman, Budaya & Kondisi", file: "data/kotoba/k19.js" },
+  { bab: 20, judul: "Bentuk Biasa (Informal) & Kaiwa", file: "data/kotoba/k20.js" }
 ];
