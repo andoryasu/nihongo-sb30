@@ -18,5 +18,10 @@ window.DAFTAR_KOTOBA = [
   { bab: 17, judul: "Kewajiban, Larangan & Kesehatan", file: "data/kotoba/k17.js" },
   { bab: 18, judul: "Kemampuan, Hobi & Sebelum ~", file: "data/kotoba/k18.js" },
   { bab: 19, judul: "Pengalaman, Budaya & Kondisi", file: "data/kotoba/k19.js" },
-  { bab: 20, judul: "Bentuk Biasa (Informal) & Kaiwa", file: "data/kotoba/k20.js" }
+  { bab: 20, judul: "Bentuk Biasa (Informal) & Kaiwa", file: "data/kotoba/k20.js" },
+  { bab: 21, judul: "Pendapat, Kutipan & Konfirmasi", file: "data/kotoba/k21.js" },
+  { bab: 22, judul: "Pakaian, Modifikasi Kata Benda & Rumah", file: "data/kotoba/k22.js" },
+  { bab: 23, judul: "Waktu (〜とき), Kondisi & Petunjuk Jalan", file: "data/kotoba/k23.js" },
+  { bab: 24, judul: "Bantuan, Mengantar & Perayaan", file: "data/kotoba/k24.js" },
+  { bab: 25, judul: "Pengandaian (〜たら) & Perpisahan", file: "data/kotoba/k25.js" }
 ];
