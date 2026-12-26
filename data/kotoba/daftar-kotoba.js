@@ -24,4 +24,10 @@ window.DAFTAR_KOTOBA = [
   { bab: 23, judul: "Waktu (〜とき), Kondisi & Petunjuk Jalan", file: "data/kotoba/k23.js" },
   { bab: 24, judul: "Bantuan, Mengantar & Perayaan", file: "data/kotoba/k24.js" },
   { bab: 25, judul: "Pengandaian (〜たら) & Perpisahan", file: "data/kotoba/k25.js" }
+  { bab: 25, judul: "Pengandaian (〜たら) & Perpisahan", file: "data/kotoba/k25.js" },
+  { bab: 26, judul: "Bentuk 〜んです & Permintaan Tolong", file: "data/kotoba/k26.js" },
+  { bab: 27, judul: "Bentuk Potensial & Keberadaan", file: "data/kotoba/k27.js" },
+  { bab: 28, judul: "Sambil (〜ながら), Kebiasaan & Alasan", file: "data/kotoba/k28.js" },
+  { bab: 29, judul: "Keadaan (〜ています) & Selesai (〜てしまいました)", file: "data/kotoba/k29.js" },
+  { bab: 30, judul: "Hasil Tindakan (〜てあります) & Persiapan (〜ておきます)", file: "data/kotoba/k30.js" },
 ];
