@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+  <title>Flashcard Kotoba — SB30</title>
+  <style>
+    :root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#5f6b7a;--bd:#dce2ea;--pr:#2558d9;--prbg:#eef3ff;--ok:#157a4c;--okbg:#e8f7ef;--ng:#c92a2a;--ngbg:#ffe3e3;--st:#d97706;--stbg:#fef3c7}
+    @media(prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#171e27;--tx:#e8edf3;--mu:#98a5b5;--bd:#2a3441;--pr:#5b8cff;--prbg:#1b2740;--ok:#34b87a;--okbg:#132b20;--ng:#ff6b6b;--ngbg:#3b1818;--st:#fbbf24;--stbg:#3b2f0b}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+    .wrap{max-width:720px;margin:0 auto;padding:16px 12px 48px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+    .back{text-decoration:none;color:var(--tx);font-weight:700;font-size:.9rem}
+    .card-box{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;margin-bottom:12px}
+    .btn{padding:8px 13px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:600;font-size:.86rem;cursor:pointer;transition:transform .1s}
+    .btn:active{transform:scale(.97)}
+    .btn-pr{background:var(--pr);color:#fff;border-color:var(--pr)}
+    .btn-ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+    .btn-ng{background:var(--ngbg);color:var(--ng);border-color:var(--ng)}
+    .btn-st{background:var(--stbg);color:var(--st);border-color:var(--st)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0}
+    .bab-opt{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;cursor:pointer;font-size:.88rem;background:var(--bg)}
+    .bab-opt:has(input:checked){border-color:var(--pr);background:var(--prbg);font-weight:700}
+    .meta-bar{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;font-weight:700;color:var(--mu);margin-bottom:10px}
+    .prog-track{height:6px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:16px}
+    .prog-fill{height:100%;background:var(--pr);transition:width .25s ease}
+    .stage{perspective:1000px;position:relative;min-height:270px;margin-bottom:14px;touch-action:pan-y;user-select:none}
+    .flash{width:100%;min-height:270px;background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;position:relative;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+    .flash.swiping-ok{border-color:var(--ok);background:var(--okbg)}
+    .flash.swiping-ng{border-color:var(--ng);background:var(--ngbg)}
+    .star-btn{position:absolute;top:12px;right:12px;background:transparent;border:none;font-size:1.55rem;cursor:pointer;color:var(--mu);line-height:1;padding:6px}
+    .star-btn.active{color:var(--st)}
+    .bab-tag{position:absolute;top:14px;left:14px;font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--prbg);color:var(--pr)}
+    .jp-main{font-size:2.1rem;font-weight:800;line-height:1.4;margin:8px 0 4px}
+    .jp-kana{font-size:1.05rem;color:var(--mu);margin-top:4px}
+    .id-mean{font-size:1.5rem;font-weight:800;color:var(--pr);margin:8px 0}
+    .romaji{font-size:.95rem;color:var(--mu)}
+    .hint{font-size:.78rem;color:var(--mu);margin-top:16px}
+    .ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+    .ctrl-grid .btn{padding:13px 10px;font-size:.95rem;font-weight:700;border-radius:12px}
+    .hide-furi .jp-kana{display:none}
+    .empty{text-align:center;color:var(--mu);padding:20px 8px;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="index.html">← Kembali ke Beranda</a>
+      <div class="row">
+        <button class="btn" id="btnFuri" type="button">Cara Baca: ON</button>
+      </div>
+    </div>
+
+    <!-- SETUP -->
+    <div class="card-box" id="setupView">
+      <h2 style="margin:0 0 4px;font-size:1.2rem;">Flashcard Kotoba (Ala Quizlet)</h2>
+      <p style="margin:0 0 12px;color:var(--mu);font-size:.86rem;">Swipe kanan / → jika <b>Hafal</b>, swipe kiri / ← jika <b>Belum Hafal</b>. Tap kartu untuk membalik.</p>
+
+      <div class="row" style="margin-bottom:6px;">
+        <button class="btn" id="btnAll" type="button">Pilih Semua</button>
+        <button class="btn" id="btnClear" type="button">Hapus Pilihan</button>
+        <button class="btn btn-st" id="btnOnlyStar" type="button">★ Hanya Bintang: OFF</button>
+      </div>
+
+      <div class="grid" id="babList"></div>
+
+      <div class="row" style="margin-top:14px;">
+        <button class="btn btn-pr" id="btnStart" type="button">Mulai Flashcard</button>
+        <button class="btn" id="btnStartShuffle" type="button">Mulai &amp; Acak (Shuffle)</button>
+        <span id="statusText" style="font-size:.84rem;color:var(--mu);"></span>
+      </div>
+    </div>
+
+    <!-- STUDY -->
+    <div id="studyView" style="display:none;">
+      <div class="meta-bar">
+        <span id="progText">1 / 10</span>
+        <span id="scoreText">Hafal: 0 · Belum: 0</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+
+      <div class="stage" id="stage">
+        <div class="flash" id="flashCard">
+          <span class="bab-tag" id="cardBab">Bab 1</span>
+          <button class="star-btn" id="cardStar" type="button" title="Bintangi kata ini">☆</button>
+          <div id="cardContent"></div>
+        </div>
+      </div>
+
+      <div class="ctrl-grid">
+        <button class="btn btn-ng" id="btnNg" type="button">✕ Belum Hafal (←)</button>
+        <button class="btn btn-ok" id="btnOk" type="button">✓ Sudah Hafal (→)</button>
+      </div>
+
+      <div class="row" style="justify-content:space-between;margin-top:12px;">
+        <button class="btn" id="btnShuffleNow" type="button">🔀 Acak Ulang</button>
+        <button class="btn" id="btnBackSetup" type="button">Ganti Bab</button>
+      </div>
+    </div>
+
+    <!-- ROUND RESULT -->
+    <div class="card-box" id="doneView" style="display:none;text-align:center;">
+      <h2 style="margin:0 0 6px;" id="doneTitle">Putaran Selesai!</h2>
+      <p style="margin:0 0 14px;color:var(--mu);font-size:.95rem;" id="doneStats"></p>
+      <div class="row" style="justify-content:center;">
+        <button class="btn btn-ng" id="btnRepeatNg" type="button" style="display:none;">Ulangi Belum Hafal</button>
+        <button class="btn btn-pr" id="btnRestartAll" type="button">Ulangi Semua (Acak)</button>
+        <button class="btn" id="btnDoneSetup" type="button">Pilih Bab Lain</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/kotoba/daftar-kotoba.js"></script>
+  <script>
+    (function(){
+      const STAR_KEY = 'sb30_kotoba_stars_v1';
+      const daftar = Array.isArray(window.DAFTAR_KOTOBA) ? window.DAFTAR_KOTOBA : [];
+      const babListEl = document.getElementById('babList');
+      const setupView = document.getElementById('setupView');
+      const studyView = document.getElementById('studyView');
+      const doneView = document.getElementById('doneView');
+      const statusText = document.getElementById('statusText');
+      const flashCard = document.getElementById('flashCard');
+      const cardContent = document.getElementById('cardContent');
+      const cardStar = document.getElementById('cardStar');
+      const cardBab = document.getElementById('cardBab');
+
+      let showFuri = true;
+      let onlyStar = false;
+      let fullDeck = [];
+      let queue = [];
+      let missed = [];
+      let knownCount = 0;
+      let idx = 0;
+      let flipped = false;
+
+      function loadStars() {
+        try { return JSON.parse(localStorage.getItem(STAR_KEY) || '{}'); } catch { return {}; }
+      }
+      function saveStars(obj) {
+        try { localStorage.setItem(STAR_KEY, JSON.stringify(obj)); } catch {}
+      }
+      let stars = loadStars();
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function renderBabList() {
+        if (!daftar.length) {
+          babListEl.innerHTML = '<div class="empty" style="grid-column:1/-1;">Belum ada data kotoba. Tambahkan file di folder <code>data/kotoba/</code>.</div>';
+          return;
+        }
+        babListEl.innerHTML = daftar.map(b => `
+          <label class="bab-opt">
+            <input type="checkbox" value="${b.bab}" checked />
+            <span>Bab ${b.bab} · ${b.judul}</span>
+          </label>
+        `).join('');
+      }
+      renderBabList();
+
+      document.getElementById('btnFuri').onclick = (e) => {
+        showFuri = !showFuri;
+        document.body.classList.toggle('hide-furi', !showFuri);
+        e.target.textContent = 'Cara Baca: ' + (showFuri ? 'ON' : 'OFF');
+      };
+      document.getElementById('btnAll').onclick = () => babListEl.querySelectorAll('input').forEach(i => i.checked = true);
+      document.getElementById('btnClear').onclick = () => babListEl.querySelectorAll('input').forEach(i => i.checked = false);
+      document.getElementById('btnOnlyStar').onclick = (e) => {
+        onlyStar = !onlyStar;
+        e.target.textContent = '★ Hanya Bintang: ' + (onlyStar ? 'ON' : 'OFF');
+      };
+
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = src + '?v=' + Date.now();
+          s.onload = () => { s.remove(); resolve(window.DATA_KOTOBA); };
+          s.onerror = () => { s.remove(); reject(new Error('Gagal memuat ' + src)); };
+          document.body.appendChild(s);
+        });
+      }
+
+      async function startSession(doShuffle) {
+        const selected = Array.from(babListEl.querySelectorAll('input:checked')).map(i => Number(i.value));
+        if (!selected.length) { statusText.textContent = 'Pilih minimal 1 bab dulu.'; return; }
+
+        statusText.textContent = 'Memuat kotoba...';
+        try {
+          const collected = [];
+          for (const babNum of selected) {
+            const info = daftar.find(b => b.bab === babNum);
+            if (!info) continue;
+            const data = await loadScript(info.file);
+            if (data && Array.isArray(data.items)) {
+              data.items.forEach((it, k) => {
+                const uid = `b${info.bab}_${k}_${it.k || it.h}`;
+                collected.push({ ...it, _bab: info.bab, _uid: uid });
+              });
+            }
+          }
+          let deck = onlyStar ? collected.filter(c => !!stars[c._uid]) : collected;
+          if (!deck.length) {
+            statusText.textContent = onlyStar ? 'Belum ada kata yang dibintangin di bab ini.' : 'Data kotoba kosong.';
+            return;
+          }
+          fullDeck = deck;
+          queue = doShuffle ? shuffle(deck) : deck.slice();
+          missed = [];
+          knownCount = 0;
+          idx = 0;
+          flipped = false;
+          statusText.textContent = '';
+          setupView.style.display = 'none';
+          doneView.style.display = 'none';
+          studyView.style.display = 'block';
+          renderCard();
+        } catch (err) {
+          statusText.textContent = err.message;
+        }
+      }
+
+      document.getElementById('btnStart').onclick = () => startSession(false);
+      document.getElementById('btnStartShuffle').onclick = () => startSession(true);
+
+      function renderCard() {
+        const c = queue[idx];
+        const total = queue.length;
+        document.getElementById('progText').textContent = `${idx + 1} / ${total}`;
+        document.getElementById('scoreText').textContent = `Hafal: ${knownCount} · Belum: ${missed.length}`;
+        document.getElementById('progFill').style.width = `${Math.round((idx / total) * 100)}%`;
+
+        cardBab.textContent = `Bab ${c._bab}`;
+        const isStar = !!stars[c._uid];
+        cardStar.textContent = isStar ? '★' : '☆';
+        cardStar.classList.toggle('active', isStar);
+
+        if (!flipped) {
+          const mainText = c.k || c.h || '';
+          const subText = (c.k && c.h && c.k !== c.h) ? `<div class="jp-kana">${c.h}</div>` : '';
+          cardContent.innerHTML = `<div class="jp-main">${mainText}</div>${subText}<div class="hint">Tap kartu untuk lihat arti</div>`;
+        } else {
+          const romaji = c.r ? `<div class="romaji">${c.r}</div>` : '';
+          const extra = (c.k && c.h && c.k !== c.h) ? `<div class="jp-kana">${c.k} · ${c.h}</div>` : `<div class="jp-kana">${c.h || c.k || ''}</div>`;
+          cardContent.innerHTML = `${extra}<div class="id-mean">${c.m || ''}</div>${romaji}<div class="hint">Swipe kanan = Hafal · Kiri = Belum</div>`;
+        }
+        flashCard.style.transform = '';
+        flashCard.classList.remove('swiping-ok', 'swiping-ng');
+      }
+
+      cardStar.onclick = (e) => {
+        e.stopPropagation();
+        const c = queue[idx];
+        if (stars[c._uid]) delete stars[c._uid];
+        else stars[c._uid] = true;
+        saveStars(stars);
+        const isStar = !!stars[c._uid];
+        cardStar.textContent = isStar ? '★' : '☆';
+        cardStar.classList.toggle('active', isStar);
+      };
+
+      function answerCard(isOk) {
+        if (!queue.length) return;
+        const c = queue[idx];
+        if (isOk) knownCount++;
+        else missed.push(c);
+
+        idx++;
+        flipped = false;
+        if (idx >= queue.length) showDone();
+        else renderCard();
+      }
+
+      function showDone() {
+        studyView.style.display = 'none';
+        doneView.style.display = 'block';
+        const ngLen = missed.length;
+        document.getElementById('doneTitle').textContent = ngLen === 0 ? 'Mantap! 100% Hafal 🎉' : 'Putaran Selesai!';
+        document.getElementById('doneStats').textContent = `Hafal: ${knownCount} kartu · Belum hafal: ${ngLen} kartu`;
+        const btnRep = document.getElementById('btnRepeatNg');
+        if (ngLen > 0) {
+          btnRep.style.display = 'inline-block';
+          btnRep.textContent = `Ulangi ${ngLen} Belum Hafal`;
+        } else {
+          btnRep.style.display = 'none';
+        }
+      }
+
+      document.getElementById('btnOk').onclick = () => answerCard(true);
+      document.getElementById('btnNg').onclick = () => answerCard(false);
+      document.getElementById('btnShuffleNow').onclick = () => {
+        const rest = queue.slice(idx);
+        queue = queue.slice(0, idx).concat(shuffle(rest));
+        flipped = false;
+        renderCard();
+      };
+      document.getElementById('btnBackSetup').onclick = () => {
+        studyView.style.display = 'none';
+        setupView.style.display = 'block';
+      };
+      document.getElementById('btnDoneSetup').onclick = () => {
+        doneView.style.display = 'none';
+        setupView.style.display = 'block';
+      };
+      document.getElementById('btnRepeatNg').onclick = () => {
+        queue = shuffle(missed);
+        missed = [];
+        knownCount = 0;
+        idx = 0;
+        flipped = false;
+        doneView.style.display = 'none';
+        studyView.style.display = 'block';
+        renderCard();
+      };
+      document.getElementById('btnRestartAll').onclick = () => {
+        queue = shuffle(fullDeck);
+        missed = [];
+        knownCount = 0;
+        idx = 0;
+        flipped = false;
+        doneView.style.display = 'none';
+        studyView.style.display = 'block';
+        renderCard();
+      };
+
+      // Tap to flip & Swipe gesture
+      let startX = 0, currentX = 0, dragging = false;
+      flashCard.addEventListener('pointerdown', (e) => {
+        if (e.target === cardStar) return;
+        startX = e.clientX;
+        currentX = 0;
+        dragging = true;
+      });
+      flashCard.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        currentX = e.clientX - startX;
+        if (Math.abs(currentX) > 10) {
+          flashCard.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.04}deg)`;
+          flashCard.classList.toggle('swiping-ok', currentX > 40);
+          flashCard.classList.toggle('swiping-ng', currentX < -40);
+        }
+      });
+      flashCard.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        if (currentX > 85) answerCard(true);
+        else if (currentX < -85) answerCard(false);
+        else if (Math.abs(currentX) < 10) {
+          flipped = !flipped;
+          renderCard();
+        } else {
+          flashCard.style.transform = '';
+          flashCard.classList.remove('swiping-ok', 'swiping-ng');
+        }
+      });
+
+      // Keyboard shortcut (PC)
+      document.addEventListener('keydown', (e) => {
+        if (studyView.style.display !== 'block') return;
+        if (e.code === 'Space') { e.preventDefault(); flipped = !flipped; renderCard(); }
+        else if (e.code === 'ArrowRight') answerCard(true);
+        else if (e.code === 'ArrowLeft') answerCard(false);
+      });
+    })();
+  </script>
+</body>
+</html>
