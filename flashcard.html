@@ -19,7 +19,7 @@
     .btn-ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
     .btn-ng{background:var(--ngbg);color:var(--ng);border-color:var(--ng)}
     .btn-st{background:var(--stbg);color:var(--st);border-color:var(--st)}
-    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
     .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:12px 0}
     .bab-opt{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;cursor:pointer;font-size:.88rem;background:var(--bg)}
@@ -34,6 +34,9 @@
     .star-btn{position:absolute;top:12px;right:12px;background:transparent;border:none;font-size:1.55rem;cursor:pointer;color:var(--mu);line-height:1;padding:6px}
     .star-btn.active{color:var(--st)}
     .bab-tag{position:absolute;top:14px;left:14px;font-size:.74rem;font-weight:700;padding:3px 8px;border-radius:6px;background:var(--prbg);color:var(--pr)}
+    .status-tag{position:absolute;bottom:12px;right:14px;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:6px}
+    .status-tag.ok{background:var(--okbg);color:var(--ok)}
+    .status-tag.ng{background:var(--ngbg);color:var(--ng)}
     .jp-main{font-size:2.1rem;font-weight:800;line-height:1.4;margin:8px 0 4px}
     .jp-kana{font-size:1.05rem;color:var(--mu);margin-top:4px}
     .id-mean{font-size:1.5rem;font-weight:800;color:var(--pr);margin:8px 0}
@@ -41,6 +44,8 @@
     .hint{font-size:.78rem;color:var(--mu);margin-top:16px}
     .ctrl-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
     .ctrl-grid .btn{padding:13px 10px;font-size:.95rem;font-weight:700;border-radius:12px}
+    .nav-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+    .nav-grid .btn{padding:10px;font-size:.88rem;border-radius:10px}
     .hide-furi .jp-kana{display:none}
     .empty{text-align:center;color:var(--mu);padding:20px 8px;font-size:.9rem}
   </style>
@@ -87,12 +92,18 @@
           <span class="bab-tag" id="cardBab">Bab 1</span>
           <button class="star-btn" id="cardStar" type="button" title="Bintangi kata ini">☆</button>
           <div id="cardContent"></div>
+          <span class="status-tag" id="cardStatus" style="display:none;"></span>
         </div>
       </div>
 
       <div class="ctrl-grid">
         <button class="btn btn-ng" id="btnNg" type="button">✕ Belum Hafal (←)</button>
         <button class="btn btn-ok" id="btnOk" type="button">✓ Sudah Hafal (→)</button>
+      </div>
+
+      <div class="nav-grid">
+        <button class="btn" id="btnPrev" type="button">← Kembali</button>
+        <button class="btn" id="btnNext" type="button">Lanjut →</button>
       </div>
 
       <div class="row" style="justify-content:space-between;margin-top:12px;">
@@ -127,11 +138,15 @@
       const cardContent = document.getElementById('cardContent');
       const cardStar = document.getElementById('cardStar');
       const cardBab = document.getElementById('cardBab');
+      const cardStatus = document.getElementById('cardStatus');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
 
       let showFuri = true;
       let onlyStar = false;
       let fullDeck = [];
       let queue = [];
+      let answers = []; // null | true (hafal) | false (belum)
       let missed = [];
       let knownCount = 0;
       let idx = 0;
@@ -152,6 +167,15 @@
           [a[i], a[j]] = [a[j], a[i]];
         }
         return a;
+      }
+
+      function computeStats() {
+        let ok = 0, ng = 0;
+        for (let i = 0; i < answers.length; i++) {
+          if (answers[i] === true) ok++;
+          else if (answers[i] === false) ng++;
+        }
+        return { ok, ng };
       }
 
       function renderBabList() {
@@ -215,6 +239,7 @@
           }
           fullDeck = deck;
           queue = doShuffle ? shuffle(deck) : deck.slice();
+          answers = new Array(queue.length).fill(null);
           missed = [];
           knownCount = 0;
           idx = 0;
@@ -235,14 +260,27 @@
       function renderCard() {
         const c = queue[idx];
         const total = queue.length;
+        const st = computeStats();
         document.getElementById('progText').textContent = `${idx + 1} / ${total}`;
-        document.getElementById('scoreText').textContent = `Hafal: ${knownCount} · Belum: ${missed.length}`;
-        document.getElementById('progFill').style.width = `${Math.round((idx / total) * 100)}%`;
+        document.getElementById('scoreText').textContent = `Hafal: ${st.ok} · Belum: ${st.ng}`;
+        document.getElementById('progFill').style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
 
         cardBab.textContent = `Bab ${c._bab}`;
         const isStar = !!stars[c._uid];
         cardStar.textContent = isStar ? '★' : '☆';
         cardStar.classList.toggle('active', isStar);
+
+        if (answers[idx] === true) {
+          cardStatus.style.display = 'inline-block';
+          cardStatus.className = 'status-tag ok';
+          cardStatus.textContent = '✓ Hafal';
+        } else if (answers[idx] === false) {
+          cardStatus.style.display = 'inline-block';
+          cardStatus.className = 'status-tag ng';
+          cardStatus.textContent = '✕ Belum Hafal';
+        } else {
+          cardStatus.style.display = 'none';
+        }
 
         if (!flipped) {
           const mainText = c.k || c.h || '';
@@ -253,6 +291,10 @@
           const extra = (c.k && c.h && c.k !== c.h) ? `<div class="jp-kana">${c.k} · ${c.h}</div>` : `<div class="jp-kana">${c.h || c.k || ''}</div>`;
           cardContent.innerHTML = `${extra}<div class="id-mean">${c.m || ''}</div>${romaji}<div class="hint">Swipe kanan = Hafal · Kiri = Belum</div>`;
         }
+
+        btnPrev.disabled = idx === 0;
+        btnNext.textContent = idx === total - 1 ? 'Selesai →' : 'Lanjut →';
+
         flashCard.style.transform = '';
         flashCard.classList.remove('swiping-ok', 'swiping-ng');
       }
@@ -270,10 +312,7 @@
 
       function answerCard(isOk) {
         if (!queue.length) return;
-        const c = queue[idx];
-        if (isOk) knownCount++;
-        else missed.push(c);
-
+        answers[idx] = isOk;
         idx++;
         flipped = false;
         if (idx >= queue.length) showDone();
@@ -281,11 +320,18 @@
       }
 
       function showDone() {
+        missed = [];
+        knownCount = 0;
+        for (let i = 0; i < queue.length; i++) {
+          if (answers[i] === true) knownCount++;
+          else if (answers[i] === false) missed.push(queue[i]);
+        }
         studyView.style.display = 'none';
         doneView.style.display = 'block';
         const ngLen = missed.length;
-        document.getElementById('doneTitle').textContent = ngLen === 0 ? 'Mantap! 100% Hafal 🎉' : 'Putaran Selesai!';
-        document.getElementById('doneStats').textContent = `Hafal: ${knownCount} kartu · Belum hafal: ${ngLen} kartu`;
+        const skippedLen = queue.length - knownCount - ngLen;
+        document.getElementById('doneTitle').textContent = (ngLen === 0 && skippedLen === 0) ? 'Mantap! 100% Hafal 🎉' : 'Putaran Selesai!';
+        document.getElementById('doneStats').textContent = `Hafal: ${knownCount} kartu · Belum hafal: ${ngLen} kartu` + (skippedLen > 0 ? ` · Dilewati: ${skippedLen}` : '');
         const btnRep = document.getElementById('btnRepeatNg');
         if (ngLen > 0) {
           btnRep.style.display = 'inline-block';
@@ -297,9 +343,20 @@
 
       document.getElementById('btnOk').onclick = () => answerCard(true);
       document.getElementById('btnNg').onclick = () => answerCard(false);
+      btnPrev.onclick = () => {
+        if (idx > 0) { idx--; flipped = false; renderCard(); }
+      };
+      btnNext.onclick = () => {
+        if (idx < queue.length - 1) { idx++; flipped = false; renderCard(); }
+        else showDone();
+      };
       document.getElementById('btnShuffleNow').onclick = () => {
-        const rest = queue.slice(idx);
-        queue = queue.slice(0, idx).concat(shuffle(rest));
+        const restQ = queue.slice(idx);
+        const restA = answers.slice(idx);
+        const paired = restQ.map((item, i) => ({ item, ans: restA[i] }));
+        const sh = shuffle(paired);
+        queue = queue.slice(0, idx).concat(sh.map(x => x.item));
+        answers = answers.slice(0, idx).concat(sh.map(x => x.ans));
         flipped = false;
         renderCard();
       };
@@ -313,6 +370,7 @@
       };
       document.getElementById('btnRepeatNg').onclick = () => {
         queue = shuffle(missed);
+        answers = new Array(queue.length).fill(null);
         missed = [];
         knownCount = 0;
         idx = 0;
@@ -323,6 +381,7 @@
       };
       document.getElementById('btnRestartAll').onclick = () => {
         queue = shuffle(fullDeck);
+        answers = new Array(queue.length).fill(null);
         missed = [];
         knownCount = 0;
         idx = 0;
@@ -349,7 +408,7 @@
           flashCard.classList.toggle('swiping-ng', currentX < -40);
         }
       });
-      flashCard.addEventListener('pointerup', (e) => {
+      flashCard.addEventListener('pointerup', () => {
         if (!dragging) return;
         dragging = false;
         if (currentX > 85) answerCard(true);
@@ -369,6 +428,9 @@
         if (e.code === 'Space') { e.preventDefault(); flipped = !flipped; renderCard(); }
         else if (e.code === 'ArrowRight') answerCard(true);
         else if (e.code === 'ArrowLeft') answerCard(false);
+        else if (e.code === 'ArrowUp' || e.code === 'Backspace') {
+          if (idx > 0) { e.preventDefault(); idx--; flipped = false; renderCard(); }
+        }
       });
     })();
   </script>
