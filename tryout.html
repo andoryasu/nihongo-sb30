@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Try Out Mini · NIHONGO SB30</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .to-wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
+    .to-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .to-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+    .to-back { text-decoration: none; font-weight: 600; color: #374151; font-size: 14px; }
+    .to-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin: 12px 0; }
+    .to-bab-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; cursor: pointer; font-size: 14px; background: #f9fafb; }
+    .to-bab-item:has(input:checked) { border-color: #2563eb; background: #eff6ff; font-weight: 600; }
+    .to-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
+    .to-btn { padding: 9px 14px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-weight: 600; font-size: 14px; }
+    .to-btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+    .to-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .to-select { padding: 8px 10px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 14px; background: #fff; }
+    .to-jp { white-space: pre-line; font-size: 17px; line-height: 1.9; background: #f8fafc; padding: 12px; border-radius: 10px; margin: 10px 0; }
+    .to-opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 15px; }
+    .to-opt.selected { border-color: #2563eb; background: #eff6ff; }
+    .to-opt.correct { border-color: #16a34a; background: #dcfce7; }
+    .to-opt.wrong { border-color: #dc2626; background: #fee2e2; }
+    .to-exp { font-size: 13.5px; background: #f8fafc; border-left: 4px solid #2563eb; padding: 10px 12px; border-radius: 6px; margin-top: 10px; }
+    .to-exp div { margin: 4px 0; }
+    .to-badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 99px; background: #e0e7ff; color: #1e40af; font-weight: 600; }
+    .hide-furi rt { display: none; }
+  </style>
+</head>
+<body>
+  <div class="to-wrap">
+    <div class="to-top">
+      <a class="to-back" href="index.html">← Kembali ke Beranda</a>
+      <button class="to-btn" id="btnFuri" type="button">Furigana: ON</button>
+    </div>
+
+    <div class="to-card" id="setupView">
+      <h2 style="margin:0 0 6px;">Try Out Mini (By Request)</h2>
+      <p style="margin:0 0 12px;color:#4b5563;font-size:14px;">Pilih bab yang mau diacak, atur jumlah soal, lalu mulai.</p>
+
+      <div class="to-row" style="margin-bottom:8px;">
+        <button class="to-btn" id="btnAll" type="button">Pilih Semua</button>
+        <button class="to-btn" id="btnClear" type="button">Hapus Pilihan</button>
+        <button class="to-btn" id="btnLast4" type="button">Bab 7–10</button>
+      </div>
+
+      <div class="to-grid" id="babList"></div>
+
+      <div class="to-row">
+        <label style="font-size:14px;font-weight:600;">Jumlah Soal:
+          <select class="to-select" id="jumlahSoal">
+            <option value="10">10 Soal</option>
+            <option value="15">15 Soal</option>
+            <option value="20" selected>20 Soal</option>
+            <option value="25">25 Soal</option>
+            <option value="30">30 Soal</option>
+            <option value="50">50 Soal</option>
+          </select>
+        </label>
+        <label style="font-size:14px;font-weight:600;">Mode:
+          <select class="to-select" id="modeKuis">
+            <option value="latihan">Latihan (Pembahasan Langsung)</option>
+            <option value="simulasi">Simulasi (Skor di Akhir)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="to-row" style="margin-top:16px;">
+        <button class="to-btn to-btn-primary" id="btnStart" type="button">Mulai Try Out</button>
+        <span id="statusText" style="font-size:13px;color:#6b7280;"></span>
+      </div>
+    </div>
+
+    <div class="to-card" id="quizView" style="display:none;">
+      <div class="to-top">
+        <span class="to-badge" id="qMeta"></span>
+        <span style="font-weight:700;font-size:14px;" id="qProg"></span>
+      </div>
+      <h3 style="margin:6px 0;" id="qTitle"></h3>
+      <p style="margin:6px 0;color:#374151;font-size:14.5px;" id="qIntro"></p>
+      <div class="to-jp" id="qJp"></div>
+      <p style="margin:8px 0;font-weight:600;" id="qAsk"></p>
+      <div id="qOpts"></div>
+      <div class="to-exp" id="qExp" style="display:none;"></div>
+      <div class="to-row" style="justify-content:space-between;margin-top:16px;">
+        <button class="to-btn" id="btnPrev" type="button">← Sebelumnya</button>
+        <button class="to-btn to-btn-primary" id="btnNext" type="button">Berikutnya →</button>
+      </div>
+    </div>
+
+    <div class="to-card" id="resultView" style="display:none;">
+      <h2 style="margin:0 0 6px;">Hasil Try Out Mini</h2>
+      <p style="font-size:24px;font-weight:800;margin:8px 0;" id="resScore"></p>
+      <div class="to-row" style="margin-bottom:16px;">
+        <button class="to-btn to-btn-primary" id="btnRetry" type="button">Atur Try Out Baru</button>
+      </div>
+      <div id="resReview"></div>
+    </div>
+  </div>
+
+  <script src="data/daftar-bab.js"></script>
+  <script>
+    const daftarBab = window.DAFTAR_BAB || [];
+    const babListEl = document.getElementById('babList');
+    const setupView = document.getElementById('setupView');
+    const quizView = document.getElementById('quizView');
+    const resultView = document.getElementById('resultView');
+    const statusText = document.getElementById('statusText');
+
+    let showFuri = true;
+    let pool = [];
+    let answers = [];
+    let idx = 0;
+    let mode = 'latihan';
+
+    function formatFuri(text) {
+      if (!text) return '';
+      return text.replace(/([一-龯々ヶ]+)（([^）]+)）/g, '<ruby>$1<rt>$2</rt></ruby>');
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function renderDaftarBab() {
+      babListEl.innerHTML = daftarBab.map(b => `
+        <label class="to-bab-item">
+          <input type="checkbox" value="${b.bab}" checked />
+          <span>Bab ${b.bab} · ${b.judul}</span>
+        </label>
+      `).join('');
+    }
+    renderDaftarBab();
+
+    document.getElementById('btnFuri').onclick = (e) => {
+      showFuri = !showFuri;
+      document.body.classList.toggle('hide-furi', !showFuri);
+      e.target.textContent = 'Furigana: ' + (showFuri ? 'ON' : 'OFF');
+    };
+    document.getElementById('btnAll').onclick = () => babListEl.querySelectorAll('input').forEach(i => i.checked = true);
+    document.getElementById('btnClear').onclick = () => babListEl.querySelectorAll('input').forEach(i => i.checked = false);
+    document.getElementById('btnLast4').onclick = () => babListEl.querySelectorAll('input').forEach(i => {
+      const n = Number(i.value);
+      i.checked = n >= 7 && n <= 10;
+    });
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = src + '?v=' + Date.now();
+        s.onload = () => { s.remove(); resolve(window.DATA_BAB); };
+        s.onerror = () => { s.remove(); reject(new Error('Gagal memuat ' + src)); };
+        document.body.appendChild(s);
+      });
+    }
+
+    document.getElementById('btnStart').onclick = async () => {
+      const selected = Array.from(babListEl.querySelectorAll('input:checked')).map(i => Number(i.value));
+      if (!selected.length) { statusText.textContent = 'Pilih minimal 1 bab dulu.'; return; }
+
+      const btn = document.getElementById('btnStart');
+      btn.disabled = true;
+      statusText.textContent = 'Memuat soal...';
+      mode = document.getElementById('modeKuis').value;
+      const targetJumlah = Number(document.getElementById('jumlahSoal').value);
+
+      try {
+        const collected = [];
+        for (const babNum of selected) {
+          const info = daftarBab.find(b => b.bab === babNum);
+          if (!info) continue;
+          const data = await loadScript(info.file);
+          if (data && Array.isArray(data.soal)) {
+            data.soal.forEach(q => collected.push({ ...q, _bab: info.bab }));
+          }
+        }
+        pool = shuffle(collected).slice(0, targetJumlah);
+        answers = new Array(pool.length).fill(null);
+        idx = 0;
+        setupView.style.display = 'none';
+        resultView.style.display = 'none';
+        quizView.style.display = 'block';
+        renderQ();
+      } catch (err) {
+        statusText.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    };
+
+    function renderQ() {
+      const q = pool[idx];
+      document.getElementById('qMeta').textContent = `Bab ${q._bab} · ${q.s || ''}`;
+      document.getElementById('qProg').textContent = `Soal ${idx + 1} / ${pool.length}`;
+      document.getElementById('qTitle').innerHTML = formatFuri(q.t || '');
+      document.getElementById('qIntro').innerHTML = formatFuri(q.i || '');
+      document.getElementById('qJp').innerHTML = formatFuri(q.j || '');
+      document.getElementById('qAsk').innerHTML = formatFuri(q.a || '');
+
+      const optsEl = document.getElementById('qOpts');
+      const chosen = answers[idx];
+      optsEl.innerHTML = q.o.map((opt, i) => {
+        let cls = 'to-opt';
+        if (chosen !== null) {
+          if (mode === 'latihan') {
+            if (i === q.k) cls += ' correct';
+            else if (i === chosen) cls += ' wrong';
+          } else if (i === chosen) {
+            cls += ' selected';
+          }
+        }
+        return `<button class="${cls}" data-i="${i}" type="button"><strong>${'ABCD'[i]}.</strong> ${formatFuri(opt)}</button>`;
+      }).join('');
+
+      optsEl.querySelectorAll('button').forEach(b => {
+        b.onclick = () => {
+          answers[idx] = Number(b.dataset.i);
+          renderQ();
+        };
+      });
+
+      const expEl = document.getElementById('qExp');
+      if (mode === 'latihan' && chosen !== null && Array.isArray(q.e)) {
+        expEl.style.display = 'block';
+        expEl.innerHTML = q.e.map((txt, i) => `<div><strong>${'ABCD'[i]}.</strong> ${formatFuri(txt)}</div>`).join('');
+      } else {
+        expEl.style.display = 'none';
+      }
+
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').textContent = idx === pool.length - 1 ? 'Selesai & Lihat Skor' : 'Berikutnya →';
+    }
+
+    document.getElementById('btnPrev').onclick = () => { if (idx > 0) { idx--; renderQ(); } };
+    document.getElementById('btnNext').onclick = () => {
+      if (idx < pool.length - 1) { idx++; renderQ(); }
+      else showResult();
+    };
+
+    function showResult() {
+      let benar = 0;
+      pool.forEach((q, i) => { if (answers[i] === q.k) benar++; });
+      const skor = Math.round((benar / pool.length) * 100);
+      quizView.style.display = 'none';
+      resultView.style.display = 'block';
+      document.getElementById('resScore').textContent = `${benar} / ${pool.length} Benar (${skor})`;
+
+      document.getElementById('resReview').innerHTML = pool.map((q, i) => {
+        const ok = answers[i] === q.k;
+        const userAns = answers[i] !== null ? 'ABCD'[answers[i]] : '-';
+        const expHtml = Array.isArray(q.e) ? q.e.map((t, k) => `<div><strong>${'ABCD'[k]}.</strong> ${formatFuri(t)}</div>`).join('') : '';
+        return `
+          <div style="border-top:1px solid #e5e7eb;padding:12px 0;">
+            <div style="font-size:13px;font-weight:700;color:${ok ? '#16a34a' : '#dc2626'};">
+              No. ${i + 1} (Bab ${q._bab}) — ${ok ? 'BENAR' : 'SALAH'} · Jawaban kamu: ${userAns} · Kunci: ${'ABCD'[q.k]}
+            </div>
+            <div class="to-jp" style="font-size:15px;">${formatFuri(q.j || '')}</div>
+            ${q.a ? `<div style="font-size:14px;font-weight:600;margin-bottom:6px;">${formatFuri(q.a)}</div>` : ''}
+            <div class="to-exp">${expHtml}</div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('btnRetry').onclick = () => {
+      resultView.style.display = 'none';
+      setupView.style.display = 'block';
+    };
+  </script>
+</body>
+</html>
