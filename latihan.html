@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Latihan Soal Bahasa Jepang — SB30</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#5f6b7a;--bd:#dce2ea;--pr:#2558d9;--prbg:#eef3ff;--ok:#157a4c;--okbg:#e8f7ef}
+@media(prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#171e27;--tx:#e8edf3;--mu:#98a5b5;--bd:#2a3441;--pr:#5b8cff;--prbg:#1b2740;--ok:#34b87a;--okbg:#132b20}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto;padding:16px 12px 32px}
+header{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px 16px;margin-bottom:12px}
+.toprow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.btn{appearance:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:5px 10px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--pr)}
+header h1{margin:0 0 4px;font-size:1.25rem;line-height:1.3}
+header p{margin:0;color:var(--mu);font-size:.86rem}
+.sum{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:.8rem;color:var(--mu)}
+.sum b{color:var(--tx)}
+.list{display:flex;flex-direction:column;gap:8px}
+.bab-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;transition:border-color .15s}
+.bab-card:hover,.bab-card:focus-visible{border-color:var(--pr);outline:none}
+.bab-card:active{transform:scale(.99)}
+.bab-num{flex:0 0 64px;text-align:center;font-weight:800;font-size:.9rem;color:var(--pr);background:var(--prbg);padding:10px 6px;border-radius:9px;line-height:1.2}
+.bab-body{flex:1;min-width:0}
+.bab-title{font-weight:700;font-size:1rem;line-height:1.3}
+.bab-meta{color:var(--mu);font-size:.8rem;margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.badge{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--bg);color:var(--mu)}
+.badge.ok{background:var(--okbg);color:var(--ok)}
+.badge.pr{background:var(--prbg);color:var(--pr)}
+.arrow{color:var(--mu);font-size:1.4rem;line-height:1;flex-shrink:0}
+.empty{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:24px 16px;text-align:center;color:var(--mu);font-size:.9rem}
+.note{text-align:center;color:var(--mu);font-size:.75rem;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script src="data/latihan/daftar-bab.js"></script>
+<script>
+(function(){
+var app=document.getElementById('app');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function cnt(o){return o&&typeof o==='object'?Object.keys(o).length:0}
+function readStat(key){
+try{var r=localStorage.getItem(key);if(!r)return null;return JSON.parse(r)}catch(e){return null}
+}
+var list=Array.isArray(window.DAFTAR_BAB)?window.DAFTAR_BAB:[];
+var doneSim=0;
+var cards='';
+for(var i=0;i<list.length;i++){
+var b=list[i];
+var key=b.storageKey||('jft_bab'+b.bab+'_state_v1');
+var st=readStat(key);
+var total=b.jumlahSoal||0;
+var best=(st&&typeof st.best==='number')?st.best:null;
+var alC=st?cnt(st.al):0;
+var asC=st?cnt(st.as):0;
+var sub=!!(st&&st.sub);
+if(best!==null)doneSim++;
+var badges='';
+if(best!==null)badges+='<span class="badge ok">Rekor Simulasi: '+best+(total?'/'+total:'')+'</span>';
+if(alC>0)badges+='<span class="badge pr">Latihan: '+alC+(total?'/'+total:'')+'</span>';
+if(asC>0&&!sub)badges+='<span class="badge">Simulasi: '+asC+(total?'/'+total:'')+'</span>';
+if(!badges)badges='<span class="badge">Belum dikerjakan</span>';
+cards+='<a class="bab-card" href="kuis.html?bab='+encodeURIComponent(b.bab)+'">';
+cards+='<span class="bab-num">Bab '+esc(b.bab)+'</span>';
+cards+='<div class="bab-body"><div class="bab-title">'+esc(b.judul)+'</div>';
+cards+='<div class="bab-meta">'+(total?total+' Soal · ':'')+'Pilihan Ganda A–D</div>';
+cards+='<div class="badges">'+badges+'</div></div>';
+cards+='<span class="arrow" aria-hidden="true">›</span></a>';
+}
+var h='<header><div class="toprow"><a class="btn" href="index.html">← Beranda</a></div>';
+h+='<h1>Latihan Soal Bahasa Jepang — SB30</h1>';
+h+='<p>Gaya JFT-Basic A2 · Minna no Nihongo I</p>';
+h+='<div class="sum"><span>Tersedia: <b>'+list.length+' Bab</b></span><span>Sudah simulasi: <b>'+doneSim+'/'+list.length+'</b></span></div></header>';
+h+=list.length?'<div class="list">'+cards+'</div>':'<div class="empty">Belum ada bab yang ditambahkan.</div>';
+h+='<p class="note">Progres &amp; rekor skor tersimpan lokal di perangkat masing-masing (tidak terlihat orang lain).</p>';
+app.innerHTML=h;
+})();
+</script>
+</body>
+</html>
