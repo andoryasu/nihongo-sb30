@@ -8,5 +8,10 @@ window.DAFTAR_KOTOBA = [
   { bab: 7, judul: "Memberi, Menerima & Alat", file: "data/kotoba/k07.js" },
   { bab: 8, judul: "Kata Sifat な & い", file: "data/kotoba/k08.js" },
   { bab: 9, judul: "Suka, Kemampuan & Alasan", file: "data/kotoba/k09.js" },
-  { bab: 10, judul: "Keberadaan, Posisi & Arah", file: "data/kotoba/k10.js" }
+  { bab: 10, judul: "Keberadaan, Posisi & Arah", file: "data/kotoba/k10.js" },
+  { bab: 11, judul: "Hitungan, Keluarga & Jangka Waktu", file: "data/kotoba/k11.js" },
+  { bab: 12, judul: "Perbandingan, Musim & Cuaca", file: "data/kotoba/k12.js" },
+  { bab: 13, judul: "Keinginan, Tujuan & Aktivitas", file: "data/kotoba/k13.js" },
+  { bab: 14, judul: "Bentuk て, Instruksi & Arah", file: "data/kotoba/k14.js" },
+  { bab: 15, judul: "Izin, Larangan & Status", file: "data/kotoba/k15.js" }
 ];
