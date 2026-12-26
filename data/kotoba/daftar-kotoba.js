@@ -1,0 +1,2 @@
+window.DAFTAR_KOTOBA = [
+];
