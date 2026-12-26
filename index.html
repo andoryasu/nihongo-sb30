@@ -15,6 +15,14 @@ header h1{margin:0 0 4px;font-size:1.25rem;line-height:1.3}
 header p{margin:0;color:var(--mu);font-size:.86rem}
 .sum{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:.8rem;color:var(--mu)}
 .sum b{color:var(--tx)}
+.to-banner{display:flex;align-items:center;gap:12px;background:var(--pr);color:#fff;border-radius:12px;padding:14px 16px;margin-bottom:12px;text-decoration:none;transition:opacity .15s}
+.to-banner:hover,.to-banner:focus-visible{opacity:.92;outline:none}
+.to-banner:active{transform:scale(.99)}
+.to-banner .to-icon{flex:0 0 44px;height:44px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.18);border-radius:10px;font-size:1.25rem}
+.to-banner .to-body{flex:1;min-width:0}
+.to-banner .to-title{font-weight:700;font-size:1rem;line-height:1.3}
+.to-banner .to-meta{font-size:.8rem;opacity:.88;margin-top:2px}
+.to-banner .arrow{color:#fff;opacity:.85}
 .list{display:flex;flex-direction:column;gap:8px}
 .bab-card{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;text-decoration:none;color:inherit;transition:border-color .15s}
 .bab-card:hover,.bab-card:focus-visible{border-color:var(--pr);outline:none}
@@ -71,6 +79,12 @@ cards+='<span class="arrow" aria-hidden="true">›</span></a>';
 var h='<header><h1>Latihan Soal Bahasa Jepang — SB30</h1>';
 h+='<p>Gaya JFT-Basic A2 · Minna no Nihongo I</p>';
 h+='<div class="sum"><span>Tersedia: <b>'+list.length+' Bab</b></span><span>Sudah simulasi: <b>'+doneSim+'/'+list.length+'</b></span></div></header>';
+if(list.length){
+h+='<a class="to-banner" href="tryout.html"><span class="to-icon" aria-hidden="true">🎯</span>';
+h+='<div class="to-body"><div class="to-title">Try Out Mini (By Request)</div>';
+h+='<div class="to-meta">Pilih bab &amp; jumlah soal acak sendiri</div></div>';
+h+='<span class="arrow" aria-hidden="true">›</span></a>';
+}
 h+=list.length?'<div class="list">'+cards+'</div>':'<div class="empty">Belum ada bab yang ditambahkan.</div>';
 h+='<p class="note">Progres &amp; rekor skor tersimpan lokal di perangkat masing-masing (tidak terlihat orang lain).</p>';
 app.innerHTML=h;
