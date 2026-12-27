@@ -42,4 +42,10 @@ window.DAFTAR_KOTOBA = [
   { bab: 38, judul: "Nominalisasi (〜の) & Kalimat", file: "data/kotoba/k38.js" },
   { bab: 39, judul: "Sebab-Akibat (〜て / 〜ので)", file: "data/kotoba/k39.js" },
   { bab: 40, judul: "Pertanyaan Tidak Langsung (〜か / 〜てみます)", file: "data/kotoba/k40.js" },
+  { bab: 40, judul: "Pertanyaan Tidak Langsung (〜か / 〜てみます)", file: "data/kotoba/k40.js" },
+  { bab: 41, judul: "Memberi & Menerima (Hormat & Biasa)", file: "data/kotoba/k41.js" },
+  { bab: 42, judul: "Tujuan (〜ために) & Kegunaan (〜のに)", file: "data/kotoba/k42.js" },
+  { bab: 43, judul: "Kelihatannya (〜そうです) & Perubahan", file: "data/kotoba/k43.js" },
+  { bab: 44, judul: "Terlalu (〜すぎます) & Mudah/Susah", file: "data/kotoba/k44.js" },
+  { bab: 45, judul: "Seandainya (〜ばあいは) & Padahal (〜のに)", file: "data/kotoba/k45.js" },
 ];
