@@ -20,6 +20,8 @@
     .nav-tab{padding:8px 4px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-weight:700;font-size:.82rem;cursor:pointer}
     .nav-tab.active{background:var(--tx);color:var(--bg);border-color:var(--tx)}
     .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+    .pro-card{border:1.5px solid var(--st);background:var(--stbg)}
+    .pro-badge{font-size:.74rem;font-weight:800;color:var(--st);text-transform:uppercase;letter-spacing:.03em}
     .btn{padding:9px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.86rem;cursor:pointer}
     .btn:active{transform:scale(.98)}
     .btn-pr{background:var(--pr);color:#fff;border-color:var(--pr)}
@@ -164,6 +166,9 @@
       function renderLearn() {
         const data = getData();
         const unlocked = state.unlocked[currentScript] || [];
+        const allChars = data.stages.flatMap(s => s.chars);
+        const allWords = data.stages.flatMap(s => s.words || []);
+
         if (selectedStageId) {
           const stg = data.stages.find(s => s.id === selectedStageId);
           if (!stg) { selectedStageId = null; return renderLearn(); }
@@ -207,9 +212,20 @@
         }
 
         mainEl.innerHTML = `
+          <div class="card pro-card">
+            <div class="pro-badge">⚡ Mode Pro · Gacha Semua (Tanpa Buka Stage)</div>
+            <h2 style="margin:2px 0 4px;font-size:1.08rem;">Udah hafal semua ${data.label}?</h2>
+            <p style="margin:0 0 10px;font-size:.83rem;color:var(--tx);opacity:.88;">Langsung gacha <b>semua ${allChars.length} huruf</b> atau <b>semua ${allWords.length} kata</b> satu per satu sampai habis. Setiap huruf pasti keluar tepat 1× tanpa terlewat!</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-pr" id="btnProK2R" type="button">🎲 Semua Kana → Romaji (${allChars.length} soal)</button>
+              <button class="btn" id="btnProR2K" type="button">🎲 Semua Romaji → Kana (${allChars.length} soal)</button>
+              <button class="btn btn-ok" id="btnProWord" type="button" ${allWords.length < 2 ? 'disabled' : ''}>📖 Semua Kata (${allWords.length} soal)</button>
+            </div>
+          </div>
+
           <div class="card">
             <h2 style="margin:0 0 4px;font-size:1.1rem;">Pilih Stage ${data.label}</h2>
-            <p style="margin:0 0 12px;color:var(--mu);font-size:.84rem;">Raih skor <b>≥ 80%</b> untuk membuka stage berikutnya. Semua huruf dari PDF panduanmu sudah masuk!</p>
+            <p style="margin:0 0 12px;color:var(--mu);font-size:.84rem;">Raih skor <b>≥ 80%</b> untuk membuka stage berikutnya.</p>
             <div class="stage-grid">
               ${data.stages.map(s => {
                 const isUnl = unlocked.includes(s.id);
@@ -226,6 +242,11 @@
             </div>
           </div>
         `;
+        document.getElementById('btnProK2R').onclick = () => runQuiz(shuffle(allChars), allChars, 'k2r', null, `Mode Pro · Semua ${data.label}`);
+        document.getElementById('btnProR2K').onclick = () => runQuiz(shuffle(allChars), allChars, 'r2k', null, `Mode Pro · Semua ${data.label}`);
+        if (allWords.length >= 2) {
+          document.getElementById('btnProWord').onclick = () => startWordQuiz(allWords, allWords.length, `Mode Pro · Semua Kata ${data.label}`);
+        }
         mainEl.querySelectorAll('.stage-btn:not(.locked)').forEach(b => {
           b.onclick = () => { selectedStageId = b.dataset.sid; renderLearn(); };
         });
@@ -248,10 +269,10 @@
             </div>
           </div>
         `;
-        document.getElementById('pK2R').onclick = () => startMixedQuiz(pool, 'k2r');
-        document.getElementById('pR2K').onclick = () => startMixedQuiz(pool, 'r2k');
+        document.getElementById('pK2R').onclick = () => startMixedQuiz(pool, 'k2r', pool, 10);
+        document.getElementById('pR2K').onclick = () => startMixedQuiz(pool, 'r2k', pool, 10);
         if (wordPool.length >= 2) {
-          document.getElementById('pWord').onclick = () => startWordQuiz(wordPool);
+          document.getElementById('pWord').onclick = () => startWordQuiz(wordPool, 10);
         }
       }
 
@@ -272,9 +293,8 @@
         `;
         if (weak.length >= 1) {
           document.getElementById('btnStartReview').onclick = () => {
-            const data = getData();
-            const allChars = data.stages.flatMap(s => s.chars);
-            startMixedQuiz(weak.map(w => ({ kana: w.kana, romaji: w.romaji })), 'k2r', allChars);
+            const allChars = getData().stages.flatMap(s => s.chars);
+            runQuiz(shuffle(weak.map(w => ({ kana: w.kana, romaji: w.romaji }))), allChars, 'k2r', null, 'Review Huruf Lemah');
           };
         }
       }
@@ -316,23 +336,21 @@
         const pool = stg.chars;
         const total = Math.max(5, Math.min(10, pool.length * 2));
         const questions = [];
-        for (let i = 0; i < total; i++) {
-          questions.push(pool[i % pool.length]);
-        }
-        runQuiz(shuffle(questions), pool, mode, stg);
+        for (let i = 0; i < total; i++) questions.push(pool[i % pool.length]);
+        runQuiz(shuffle(questions), pool, mode, stg, `Stage ${stg.stage} · ${stg.title}`);
       }
 
-      function startMixedQuiz(pool, mode, distractorPool) {
+      function startMixedQuiz(pool, mode, distractorPool, count = 10) {
         const dPool = distractorPool && distractorPool.length >= 4 ? distractorPool : pool;
-        const qs = shuffle(pool).slice(0, 10);
-        while (qs.length < Math.min(10, pool.length * 2) && pool.length > 0) {
+        const qs = shuffle(pool).slice(0, count);
+        while (qs.length < Math.min(count, pool.length * 2) && pool.length > 0) {
           qs.push(pool[Math.floor(Math.random() * pool.length)]);
         }
-        runQuiz(qs, dPool, mode, null);
+        runQuiz(qs, dPool, mode, null, `Latihan Acak`);
       }
 
-      function startWordQuiz(wordPool) {
-        const qs = shuffle(wordPool).slice(0, 10);
+      function startWordQuiz(wordPool, count = 10, label = 'Latihan Baca Kata') {
+        const qs = shuffle(wordPool).slice(0, count);
         let idx = 0, score = 0;
         function show() {
           const item = qs[idx];
@@ -341,11 +359,11 @@
           mainEl.innerHTML = `
             <div class="card">
               <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mu);font-weight:700;">
-                <span>Kata ${idx + 1} / ${qs.length}</span><span>Skor: ${score}</span>
+                <span>${label} · ${idx + 1} / ${qs.length}</span><span>Skor: ${score}</span>
               </div>
               <div class="prog-track"><div class="prog-fill" style="width:${Math.round(((idx+1)/qs.length)*100)}%"></div></div>
               <div class="q-prompt">${item.w}</div>
-              <div style="text-align:center;color:var(--mu);font-size:.85rem;">Pilih arti & bacaan yang benar:</div>
+              <div style="text-align:center;color:var(--mu);font-size:.85rem;">Pilih bacaan &amp; arti yang benar:</div>
               <div class="opts">
                 ${opts.map(o => `<button class="opt" style="font-size:.95rem;" data-ans="${o.w}" type="button">${o.r}<br><span style="font-weight:400;font-size:.82rem;">${o.m}</span></button>`).join('')}
               </div>
@@ -379,7 +397,7 @@
         show();
       }
 
-      function runQuiz(qs, dPool, mode, stg) {
+      function runQuiz(qs, dPool, mode, stg, label = 'Kuis') {
         let idx = 0, score = 0;
         function show() {
           const item = qs[idx];
@@ -390,7 +408,7 @@
           mainEl.innerHTML = `
             <div class="card">
               <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mu);font-weight:700;">
-                <span>Soal ${idx + 1} / ${qs.length}</span><span>Skor: ${score}</span>
+                <span>${label} · ${idx + 1} / ${qs.length}</span><span>Skor: ${score}</span>
               </div>
               <div class="prog-track"><div class="prog-fill" style="width:${Math.round(((idx+1)/qs.length)*100)}%"></div></div>
               <div class="q-prompt ${mode === 'r2k' ? 'text' : ''}">${prompt}</div>
@@ -433,7 +451,7 @@
         const pct = Math.round((score / total) * 100);
         let msg = 'Belum lulus, coba ulangi lagi ya!';
         if (pct >= 80) {
-          msg = '🎉 Lulus! Stage berikutnya terbuka!';
+          msg = stg ? '🎉 Lulus! Stage berikutnya terbuka!' : '🔥 Mantap! Penguasaanmu makin solid!';
           if (stg) {
             state.passed[stg.id] = true;
             const stages = getData().stages;
