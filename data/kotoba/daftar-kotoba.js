@@ -48,4 +48,10 @@ window.DAFTAR_KOTOBA = [
   { bab: 43, judul: "Kelihatannya (〜そうです) & Perubahan", file: "data/kotoba/k43.js" },
   { bab: 44, judul: "Terlalu (〜すぎます) & Mudah/Susah", file: "data/kotoba/k44.js" },
   { bab: 45, judul: "Seandainya (〜ばあいは) & Padahal (〜のに)", file: "data/kotoba/k45.js" },
+  { bab: 45, judul: "Seandainya (〜ばあいは) & Padahal (〜のに)", file: "data/kotoba/k45.js" },
+  { bab: 46, judul: "Baru Saja (〜たばかり) & Seharusnya (〜はず)", file: "data/kotoba/k46.js" },
+  { bab: 47, judul: "Katanya (〜そうです) & Sepertinya (〜ようです)", file: "data/kotoba/k47.js" },
+  { bab: 48, judul: "Bentuk Kausatif (Shieki / Menyuruh)", file: "data/kotoba/k48.js" },
+  { bab: 49, judul: "Bahasa Hormat (Sonkeigo)", file: "data/kotoba/k49.js" },
+  { bab: 50, judul: "Bahasa Merendahkan Diri (Kenjōgo)", file: "data/kotoba/k50.js" },
 ];
