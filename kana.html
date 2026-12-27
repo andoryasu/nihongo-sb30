@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+  <title>Latihan Hiragana & Katakana — SB30</title>
+  <style>
+    :root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#5f6b7a;--bd:#dce2ea;--pr:#2558d9;--prbg:#eef3ff;--ok:#157a4c;--okbg:#e8f7ef;--ng:#c92a2a;--ngbg:#ffe3e3;--st:#d97706;--stbg:#fef3c7;--pk:#db2777;--pkbg:#fdf2f8;--pkbd:#fbcfe8}
+    @media(prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#171e27;--tx:#e8edf3;--mu:#98a5b5;--bd:#2a3441;--pr:#5b8cff;--prbg:#1b2740;--ok:#34b87a;--okbg:#132b20;--ng:#ff6b6b;--ngbg:#3b1818;--st:#fbbf24;--stbg:#3b2f0b;--pk:#f472b6;--pkbg:#331826;--pkbd:#612442}}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
+    .wrap{max-width:720px;margin:0 auto;padding:16px 12px 48px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+    .back{text-decoration:none;color:var(--tx);font-weight:700;font-size:.9rem}
+    .pill-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+    .script-tab{padding:11px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--mu);font-weight:800;font-size:.95rem;cursor:pointer}
+    .script-tab.active{border-color:var(--pr);background:var(--prbg);color:var(--pr)}
+    .script-tab.active.kata{border-color:var(--pk);background:var(--pkbg);color:var(--pk)}
+    .nav-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+    .nav-tab{padding:8px 4px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--mu);font-weight:700;font-size:.82rem;cursor:pointer}
+    .nav-tab.active{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+    .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+    .btn{padding:9px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.86rem;cursor:pointer}
+    .btn:active{transform:scale(.98)}
+    .btn-pr{background:var(--pr);color:#fff;border-color:var(--pr)}
+    .btn-ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+    .btn-ng{background:var(--ngbg);color:var(--ng);border-color:var(--ng)}
+    .btn-st{background:var(--stbg);color:var(--st);border-color:var(--st)}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+    .stage-btn{text-align:left;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;display:flex;flex-direction:column;gap:3px}
+    .stage-btn.passed{border-color:var(--ok);background:var(--okbg)}
+    .stage-btn.locked{opacity:.5;cursor:not-allowed}
+    .stage-meta{font-size:.75rem;color:var(--mu);font-weight:700}
+    .kana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;margin:12px 0}
+    .kana-tile{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 8px;text-align:center}
+    .kana-big{font-size:2.2rem;font-weight:800;line-height:1.2}
+    .kana-rom{font-size:.92rem;font-weight:800;color:var(--pr);margin-top:4px}
+    .kana-sub{font-size:.7rem;color:var(--mu);margin-top:2px}
+    .kana-note{font-size:.76rem;color:var(--mu);margin-top:6px;background:var(--card);border-radius:8px;padding:6px;border:1px solid var(--bd)}
+    .q-prompt{font-size:3.2rem;font-weight:800;text-align:center;margin:14px 0 6px;line-height:1.3}
+    .q-prompt.text{font-size:2.1rem;color:var(--pr)}
+    .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .opt{padding:14px 10px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font-size:1.2rem;font-weight:800;cursor:pointer}
+    .opt.correct{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+    .opt.wrong{border-color:var(--ng);background:var(--ngbg);color:var(--ng)}
+    .feedback{margin-top:12px;padding:10px 12px;border-radius:10px;font-size:.88rem;font-weight:700}
+    .feedback.ok{background:var(--okbg);color:var(--ok)}
+    .feedback.ng{background:var(--ngbg);color:var(--ng)}
+    .prog-track{height:7px;background:var(--bd);border-radius:99px;overflow:hidden;margin:8px 0 12px}
+    .prog-fill{height:100%;background:var(--pr);transition:width .25s ease}
+    .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+    .stat-box{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center}
+    .stat-num{font-size:1.35rem;font-weight:800}
+    .stat-lbl{font-size:.72rem;color:var(--mu);font-weight:700}
+    .weak-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .weak-chip{background:var(--ngbg);color:var(--ng);border:1px solid var(--ng);border-radius:8px;padding:4px 10px;font-weight:800;font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="index.html">← Kembali ke Beranda</a>
+      <span style="font-size:.82rem;font-weight:700;color:var(--mu);">💪 できるよ！</span>
+    </div>
+
+    <div class="pill-tabs">
+      <button class="script-tab active" id="tabHira" type="button">Hiragana (ひらがな)</button>
+      <button class="script-tab" id="tabKata" type="button">Katakana (カタカナ)</button>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-view="learn" type="button">Belajar</button>
+      <button class="nav-tab" data-view="practice" type="button">Latihan</button>
+      <button class="nav-tab" data-view="review" type="button">Review</button>
+      <button class="nav-tab" data-view="progress" type="button">Progres</button>
+    </div>
+
+    <div id="mainContent"></div>
+  </div>
+
+  <script src="data/kana/hiragana.js"></script>
+  <script src="data/kana/katakana.js"></script>
+  <script>
+    (function(){
+      const STORE_KEY = 'sb30_kana_progress_v1';
+      let currentScript = 'hiragana';
+      let currentView = 'learn';
+      let selectedStageId = null;
+
+      let state = loadState();
+      function loadState() {
+        try {
+          const s = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+          return {
+            unlocked: s.unlocked || { hiragana: ['h-vokal'], katakana: ['k-vokal'] },
+            passed: s.passed || {},
+            chars: s.chars || {}
+          };
+        } catch {
+          return { unlocked: { hiragana: ['h-vokal'], katakana: ['k-vokal'] }, passed: {}, chars: {} };
+        }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function getData() {
+        return currentScript === 'hiragana' ? window.KANA_HIRAGANA : window.KANA_KATAKANA;
+      }
+      function charId(c) {
+        return `${currentScript}_${c.kana}`;
+      }
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function updateCharStat(kanaObj, isCorrect) {
+        const id = charId(kanaObj);
+        if (!state.chars[id]) {
+          state.chars[id] = { kana: kanaObj.kana, romaji: kanaObj.romaji, script: currentScript, seen: 0, ok: 0, ng: 0, mastery: 0 };
+        }
+        const st = state.chars[id];
+        st.seen++;
+        if (isCorrect) st.ok++;
+        else st.ng++;
+        st.mastery = Math.round((st.ok / st.seen) * 100);
+        saveState();
+      }
+
+      const mainEl = document.getElementById('mainContent');
+      document.getElementById('tabHira').onclick = () => switchScript('hiragana');
+      document.getElementById('tabKata').onclick = () => switchScript('katakana');
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentView = btn.dataset.view;
+          selectedStageId = null;
+          render();
+        };
+      });
+
+      function switchScript(sc) {
+        currentScript = sc;
+        document.getElementById('tabHira').classList.toggle('active', sc === 'hiragana');
+        document.getElementById('tabKata').classList.toggle('active', sc === 'katakana');
+        document.getElementById('tabKata').classList.toggle('kata', sc === 'katakana');
+        selectedStageId = null;
+        render();
+      }
+
+      function render() {
+        if (currentView === 'learn') renderLearn();
+        else if (currentView === 'practice') renderPracticeMenu();
+        else if (currentView === 'review') renderReview();
+        else renderProgress();
+      }
+
+      function renderLearn() {
+        const data = getData();
+        const unlocked = state.unlocked[currentScript] || [];
+        if (selectedStageId) {
+          const stg = data.stages.find(s => s.id === selectedStageId);
+          if (!stg) { selectedStageId = null; return renderLearn(); }
+          mainEl.innerHTML = `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <div class="stage-meta">Stage ${stg.stage} · ${data.label}</div>
+                  <h2 style="margin:2px 0 0;font-size:1.15rem;">${stg.title}</h2>
+                </div>
+                <button class="btn" id="btnBackStages" type="button">← Daftar Stage</button>
+              </div>
+              <div class="kana-grid">
+                ${stg.chars.map(c => `
+                  <div class="kana-tile">
+                    <div class="kana-big">${c.kana}</div>
+                    <div class="kana-rom">${c.romaji}</div>
+                    <div class="kana-sub">${c.strokes} guratan</div>
+                    <div class="kana-note">${c.note}</div>
+                  </div>
+                `).join('')}
+              </div>
+              ${stg.words && stg.words.length ? `
+                <div style="margin-top:12px;">
+                  <div style="font-weight:800;font-size:.88rem;margin-bottom:6px;">Contoh Kata Latihan:</div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    ${stg.words.map(w => `<span style="background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:5px 9px;font-size:.84rem;"><b>${w.w}</b> · ${w.r} (${w.m})</span>`).join('')}
+                  </div>
+                </div>
+              ` : ''}
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;">
+                <button class="btn btn-pr" id="btnQuizK2R" type="button">Mulai Kuis: Kana → Romaji</button>
+                <button class="btn" id="btnQuizR2K" type="button">Romaji → Kana</button>
+              </div>
+            </div>
+          `;
+          document.getElementById('btnBackStages').onclick = () => { selectedStageId = null; renderLearn(); };
+          document.getElementById('btnQuizK2R').onclick = () => startQuiz(stg, 'k2r');
+          document.getElementById('btnQuizR2K').onclick = () => startQuiz(stg, 'r2k');
+          return;
+        }
+
+        mainEl.innerHTML = `
+          <div class="card">
+            <h2 style="margin:0 0 4px;font-size:1.1rem;">Pilih Stage ${data.label}</h2>
+            <p style="margin:0 0 12px;color:var(--mu);font-size:.84rem;">Raih skor <b>≥ 80%</b> untuk membuka stage berikutnya. Semua huruf dari PDF panduanmu sudah masuk!</p>
+            <div class="stage-grid">
+              ${data.stages.map(s => {
+                const isUnl = unlocked.includes(s.id);
+                const isPass = !!state.passed[s.id];
+                const badge = isPass ? '✓ Lulus' : (isUnl ? 'Terbuka' : '🔒 Terkunci');
+                return `
+                  <button class="stage-btn ${isPass ? 'passed' : ''} ${!isUnl ? 'locked' : ''}" data-sid="${s.id}" ${!isUnl ? 'disabled' : ''} type="button">
+                    <span class="stage-meta">Stage ${s.stage} · ${badge}</span>
+                    <b>${s.title}</b>
+                    <span style="font-size:.95rem;color:var(--mu);">${s.chars.slice(0,5).map(c=>c.kana).join(' ')}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+        mainEl.querySelectorAll('.stage-btn:not(.locked)').forEach(b => {
+          b.onclick = () => { selectedStageId = b.dataset.sid; renderLearn(); };
+        });
+      }
+
+      function renderPracticeMenu() {
+        const data = getData();
+        const unlocked = state.unlocked[currentScript] || [];
+        const pool = data.stages.filter(s => unlocked.includes(s.id)).flatMap(s => s.chars);
+        const wordPool = data.stages.filter(s => unlocked.includes(s.id)).flatMap(s => s.words || []);
+
+        mainEl.innerHTML = `
+          <div class="card">
+            <h2 style="margin:0 0 4px;font-size:1.1rem;">Latihan Acak (${data.label})</h2>
+            <p style="margin:0 0 14px;color:var(--mu);font-size:.84rem;">Soal diambil dari <b>${pool.length} huruf</b> yang sudah terbuka.</p>
+            <div style="display:grid;gap:10px;">
+              <button class="btn btn-pr" id="pK2R" type="button">Kana → Romaji (Acak 10 Soal)</button>
+              <button class="btn" id="pR2K" type="button">Romaji → Kana (Acak 10 Soal)</button>
+              <button class="btn btn-ok" id="pWord" type="button" ${wordPool.length < 2 ? 'disabled' : ''}>Baca Kata / Kotoba (${wordPool.length} kata tersedia)</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('pK2R').onclick = () => startMixedQuiz(pool, 'k2r');
+        document.getElementById('pR2K').onclick = () => startMixedQuiz(pool, 'r2k');
+        if (wordPool.length >= 2) {
+          document.getElementById('pWord').onclick = () => startWordQuiz(wordPool);
+        }
+      }
+
+      function renderReview() {
+        const weak = Object.values(state.chars).filter(c => c.script === currentScript && (c.ng > 0 || c.mastery < 80));
+        weak.sort((a,b) => a.mastery - b.mastery);
+        mainEl.innerHTML = `
+          <div class="card">
+            <h2 style="margin:0 0 4px;font-size:1.1rem;">Review Huruf Lemah</h2>
+            <p style="margin:0 0 12px;color:var(--mu);font-size:.84rem;">Huruf yang masih sering salah bakal otomatis masuk ke sini buat dilatih ulang.</p>
+            ${weak.length ? `
+              <div class="weak-list">
+                ${weak.map(w => `<span class="weak-chip">${w.kana} (${w.romaji}) · ${w.mastery}%</span>`).join('')}
+              </div>
+              <button class="btn btn-pr" id="btnStartReview" style="margin-top:14px;" type="button">Mulai Review (${weak.length} huruf)</button>
+            ` : `<p style="color:var(--ok);font-weight:700;">Mantap! Belum ada huruf lemah di ${getData().label}.</p>`}
+          </div>
+        `;
+        if (weak.length >= 1) {
+          document.getElementById('btnStartReview').onclick = () => {
+            const data = getData();
+            const allChars = data.stages.flatMap(s => s.chars);
+            startMixedQuiz(weak.map(w => ({ kana: w.kana, romaji: w.romaji })), 'k2r', allChars);
+          };
+        }
+      }
+
+      function renderProgress() {
+        const data = getData();
+        const totalChars = data.stages.reduce((acc, s) => acc + s.chars.length, 0);
+        const charStats = Object.values(state.chars).filter(c => c.script === currentScript);
+        const introduced = charStats.length;
+        const mastered = charStats.filter(c => c.seen >= 2 && c.mastery >= 80).length;
+        const passedCount = data.stages.filter(s => !!state.passed[s.id]).length;
+        const pct = Math.round((passedCount / data.stages.length) * 100);
+
+        mainEl.innerHTML = `
+          <div class="card">
+            <h2 style="margin:0 0 8px;font-size:1.1rem;">Progres ${data.label}</h2>
+            <div style="font-size:.82rem;color:var(--mu);font-weight:700;">Stage Lulus: ${passedCount} / ${data.stages.length} (${pct}%)</div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+            <div class="stats-row">
+              <div class="stat-box"><div class="stat-num">${passedCount}</div><div class="stat-lbl">Stage Lulus</div></div>
+              <div class="stat-box"><div class="stat-num">${introduced}/${totalChars}</div><div class="stat-lbl">Dikenal</div></div>
+              <div class="stat-box"><div class="stat-num">${mastered}</div><div class="stat-lbl">Dikuasai (≥80%)</div></div>
+            </div>
+            <button class="btn btn-ng" id="btnResetKana" type="button" style="font-size:.78rem;">Reset Progres ${data.label}</button>
+          </div>
+        `;
+        document.getElementById('btnResetKana').onclick = () => {
+          if (!confirm(`Yakin reset progres ${data.label}?`)) return;
+          const prefix = currentScript === 'hiragana' ? 'h-' : 'k-';
+          state.unlocked[currentScript] = [currentScript === 'hiragana' ? 'h-vokal' : 'k-vokal'];
+          Object.keys(state.passed).forEach(k => { if (k.startsWith(prefix)) delete state.passed[k]; });
+          Object.keys(state.chars).forEach(k => { if (k.startsWith(currentScript + '_')) delete state.chars[k]; });
+          saveState();
+          renderProgress();
+        };
+      }
+
+      function startQuiz(stg, mode) {
+        const pool = stg.chars;
+        const total = Math.max(5, Math.min(10, pool.length * 2));
+        const questions = [];
+        for (let i = 0; i < total; i++) {
+          questions.push(pool[i % pool.length]);
+        }
+        runQuiz(shuffle(questions), pool, mode, stg);
+      }
+
+      function startMixedQuiz(pool, mode, distractorPool) {
+        const dPool = distractorPool && distractorPool.length >= 4 ? distractorPool : pool;
+        const qs = shuffle(pool).slice(0, 10);
+        while (qs.length < Math.min(10, pool.length * 2) && pool.length > 0) {
+          qs.push(pool[Math.floor(Math.random() * pool.length)]);
+        }
+        runQuiz(qs, dPool, mode, null);
+      }
+
+      function startWordQuiz(wordPool) {
+        const qs = shuffle(wordPool).slice(0, 10);
+        let idx = 0, score = 0;
+        function show() {
+          const item = qs[idx];
+          const wrong = shuffle(wordPool.filter(w => w.w !== item.w)).slice(0, 3);
+          const opts = shuffle([item, ...wrong]);
+          mainEl.innerHTML = `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mu);font-weight:700;">
+                <span>Kata ${idx + 1} / ${qs.length}</span><span>Skor: ${score}</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill" style="width:${Math.round(((idx+1)/qs.length)*100)}%"></div></div>
+              <div class="q-prompt">${item.w}</div>
+              <div style="text-align:center;color:var(--mu);font-size:.85rem;">Pilih arti & bacaan yang benar:</div>
+              <div class="opts">
+                ${opts.map(o => `<button class="opt" style="font-size:.95rem;" data-ans="${o.w}" type="button">${o.r}<br><span style="font-weight:400;font-size:.82rem;">${o.m}</span></button>`).join('')}
+              </div>
+              <div id="fb"></div>
+            </div>
+          `;
+          mainEl.querySelectorAll('.opt').forEach(btn => {
+            btn.onclick = () => {
+              const ok = btn.dataset.ans === item.w;
+              if (ok) score++;
+              mainEl.querySelectorAll('.opt').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.ans === item.w) b.classList.add('correct');
+                else if (b === btn && !ok) b.classList.add('wrong');
+              });
+              document.getElementById('fb').innerHTML = `
+                <div class="feedback ${ok ? 'ok' : 'ng'}">${ok ? '✓ Benar!' : `✕ Kurang tepat. <b>${item.w}</b> dibaca <b>${item.r}</b> (${item.m}).`}</div>
+                <button class="btn btn-pr" id="btnNextQ" style="margin-top:10px;width:100%;" type="button">${idx === qs.length - 1 ? 'Lihat Hasil' : 'Soal Berikutnya →'}</button>
+              `;
+              document.getElementById('btnNextQ').onclick = () => {
+                idx++;
+                if (idx >= qs.length) {
+                  const pct = Math.round((score / qs.length) * 100);
+                  mainEl.innerHTML = `<div class="card" style="text-align:center;"><h2>Selesai!</h2><p>Skor kamu: <b>${score} / ${qs.length} (${pct}%)</b></p><button class="btn btn-pr" id="btnDone" type="button">Kembali</button></div>`;
+                  document.getElementById('btnDone').onclick = () => render();
+                } else show();
+              };
+            };
+          });
+        }
+        show();
+      }
+
+      function runQuiz(qs, dPool, mode, stg) {
+        let idx = 0, score = 0;
+        function show() {
+          const item = qs[idx];
+          const wrong = shuffle(dPool.filter(c => c.kana !== item.kana)).slice(0, 3);
+          const opts = shuffle([item, ...wrong]);
+          const prompt = mode === 'k2r' ? item.kana : item.romaji;
+          const correctVal = mode === 'k2r' ? item.romaji : item.kana;
+          mainEl.innerHTML = `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mu);font-weight:700;">
+                <span>Soal ${idx + 1} / ${qs.length}</span><span>Skor: ${score}</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill" style="width:${Math.round(((idx+1)/qs.length)*100)}%"></div></div>
+              <div class="q-prompt ${mode === 'r2k' ? 'text' : ''}">${prompt}</div>
+              <div style="text-align:center;color:var(--mu);font-size:.84rem;">${mode === 'k2r' ? 'Apa romaji dari huruf ini?' : 'Mana huruf untuk romaji ini?'}</div>
+              <div class="opts">
+                ${opts.map(o => {
+                  const val = mode === 'k2r' ? o.romaji : o.kana;
+                  return `<button class="opt" data-ans="${val}" type="button">${val}</button>`;
+                }).join('')}
+              </div>
+              <div id="fb"></div>
+            </div>
+          `;
+          mainEl.querySelectorAll('.opt').forEach(btn => {
+            btn.onclick = () => {
+              const ok = btn.dataset.ans === correctVal;
+              if (ok) score++;
+              updateCharStat(item, ok);
+              mainEl.querySelectorAll('.opt').forEach(b => {
+                b.disabled = true;
+                if (b.dataset.ans === correctVal) b.classList.add('correct');
+                else if (b === btn && !ok) b.classList.add('wrong');
+              });
+              document.getElementById('fb').innerHTML = `
+                <div class="feedback ${ok ? 'ok' : 'ng'}">${ok ? '✓ Benar!' : `✕ Salah. <b>${item.kana}</b> dibaca <b>${item.romaji}</b>.`}</div>
+                <button class="btn btn-pr" id="btnNextQ" style="margin-top:10px;width:100%;" type="button">${idx === qs.length - 1 ? 'Lihat Hasil' : 'Soal Berikutnya →'}</button>
+              `;
+              document.getElementById('btnNextQ').onclick = () => {
+                idx++;
+                if (idx >= qs.length) finishQuiz(score, qs.length, stg);
+                else show();
+              };
+            };
+          });
+        }
+        show();
+      }
+
+      function finishQuiz(score, total, stg) {
+        const pct = Math.round((score / total) * 100);
+        let msg = 'Belum lulus, coba ulangi lagi ya!';
+        if (pct >= 80) {
+          msg = '🎉 Lulus! Stage berikutnya terbuka!';
+          if (stg) {
+            state.passed[stg.id] = true;
+            const stages = getData().stages;
+            const next = stages.find(s => s.stage === stg.stage + 1);
+            if (next && !state.unlocked[currentScript].includes(next.id)) {
+              state.unlocked[currentScript].push(next.id);
+            }
+            saveState();
+          }
+        } else if (pct >= 60) {
+          msg = 'Hampir lulus! Sedikit lagi mencapai 80%.';
+        }
+        mainEl.innerHTML = `
+          <div class="card" style="text-align:center;">
+            <h2 style="margin:0 0 6px;">Skor: ${score} / ${total} (${pct}%)</h2>
+            <p style="color:var(--mu);margin:0 0 14px;">${msg}</p>
+            <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+              <button class="btn btn-pr" id="btnBack" type="button">Kembali</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('btnBack').onclick = () => { selectedStageId = null; render(); };
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
