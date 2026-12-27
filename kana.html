@@ -22,24 +22,35 @@
     .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
     .pro-card{border:1.5px solid var(--st);background:var(--stbg)}
     .pro-badge{font-size:.74rem;font-weight:800;color:var(--st);text-transform:uppercase;letter-spacing:.03em}
-    .btn{padding:9px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.86rem;cursor:pointer}
+    .count-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 12px}
+    .count-lbl{font-size:.78rem;font-weight:700;color:var(--tx);opacity:.8;margin-right:2px}
+    .cnt-pill{padding:5px 12px;border-radius:99px;border:1.5px solid var(--bd);background:var(--card);color:var(--mu);font-weight:800;font-size:.8rem;cursor:pointer}
+    .cnt-pill.active{border-color:var(--st);background:var(--st);color:#111}
+    .pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    @media(max-width:420px){.pro-grid{grid-template-columns:1fr}}
+    .btn{padding:10px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-weight:700;font-size:.86rem;cursor:pointer;text-align:center}
     .btn:active{transform:scale(.98)}
     .btn-pr{background:var(--pr);color:#fff;border-color:var(--pr)}
     .btn-ok{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
     .btn-ng{background:var(--ngbg);color:var(--ng);border-color:var(--ng)}
-    .btn-st{background:var(--stbg);color:var(--st);border-color:var(--st)}
-    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn-st{background:var(--card);color:var(--st);border-color:var(--st)}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
     .stage-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
     .stage-btn{text-align:left;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;display:flex;flex-direction:column;gap:3px}
     .stage-btn.passed{border-color:var(--ok);background:var(--okbg)}
     .stage-btn.locked{opacity:.5;cursor:not-allowed}
     .stage-meta{font-size:.75rem;color:var(--mu);font-weight:700}
     .kana-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;margin:12px 0}
-    .kana-tile{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 8px;text-align:center}
+    .kana-tile{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 8px;text-align:center;position:relative}
+    .tile-star{position:absolute;top:4px;right:4px;background:transparent;border:none;font-size:1.15rem;cursor:pointer;color:var(--mu);line-height:1;padding:4px}
+    .tile-star.active{color:var(--st)}
     .kana-big{font-size:2.2rem;font-weight:800;line-height:1.2}
     .kana-rom{font-size:.92rem;font-weight:800;color:var(--pr);margin-top:4px}
     .kana-sub{font-size:.7rem;color:var(--mu);margin-top:2px}
     .kana-note{font-size:.76rem;color:var(--mu);margin-top:6px;background:var(--card);border-radius:8px;padding:6px;border:1px solid var(--bd)}
+    .quiz-head{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--mu);font-weight:700;gap:8px}
+    .q-star-btn{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:4px 10px;font-size:.84rem;font-weight:700;color:var(--mu);cursor:pointer}
+    .q-star-btn.active{border-color:var(--st);background:var(--stbg);color:var(--st)}
     .q-prompt{font-size:3.2rem;font-weight:800;text-align:center;margin:14px 0 6px;line-height:1.3}
     .q-prompt.text{font-size:2.1rem;color:var(--pr)}
     .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
@@ -55,8 +66,9 @@
     .stat-box{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;text-align:center}
     .stat-num{font-size:1.35rem;font-weight:800}
     .stat-lbl{font-size:.72rem;color:var(--mu);font-weight:700}
-    .weak-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .chip-list{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
     .weak-chip{background:var(--ngbg);color:var(--ng);border:1px solid var(--ng);border-radius:8px;padding:4px 10px;font-weight:800;font-size:.9rem}
+    .star-chip{background:var(--stbg);color:var(--st);border:1px solid var(--st);border-radius:8px;padding:4px 10px;font-weight:800;font-size:.9rem}
   </style>
 </head>
 <body>
@@ -89,6 +101,7 @@
       let currentScript = 'hiragana';
       let currentView = 'learn';
       let selectedStageId = null;
+      let gachaCount = 20; // default nyaman, bisa pilih 10 / 20 / 30 / 'all'
 
       let state = loadState();
       function loadState() {
@@ -97,10 +110,11 @@
           return {
             unlocked: s.unlocked || { hiragana: ['h-vokal'], katakana: ['k-vokal'] },
             passed: s.passed || {},
-            chars: s.chars || {}
+            chars: s.chars || {},
+            stars: s.stars || {}
           };
         } catch {
-          return { unlocked: { hiragana: ['h-vokal'], katakana: ['k-vokal'] }, passed: {}, chars: {} };
+          return { unlocked: { hiragana: ['h-vokal'], katakana: ['k-vokal'] }, passed: {}, chars: {}, stars: {} };
         }
       }
       function saveState() {
@@ -112,6 +126,19 @@
       }
       function charId(c) {
         return `${currentScript}_${c.kana}`;
+      }
+      function isStarred(kanaObj) {
+        return !!state.stars[charId(kanaObj)];
+      }
+      function toggleStar(kanaObj) {
+        const id = charId(kanaObj);
+        if (state.stars[id]) delete state.stars[id];
+        else state.stars[id] = { kana: kanaObj.kana, romaji: kanaObj.romaji, script: currentScript };
+        saveState();
+        return !!state.stars[id];
+      }
+      function getStarredList() {
+        return Object.values(state.stars).filter(s => s.script === currentScript);
       }
       function shuffle(arr) {
         const a = arr.slice();
@@ -132,6 +159,9 @@
         else st.ng++;
         st.mastery = Math.round((st.ok / st.seen) * 100);
         saveState();
+      }
+      function resolveCount(total) {
+        return gachaCount === 'all' ? total : Math.min(Number(gachaCount), total);
       }
 
       const mainEl = document.getElementById('mainContent');
@@ -168,6 +198,7 @@
         const unlocked = state.unlocked[currentScript] || [];
         const allChars = data.stages.flatMap(s => s.chars);
         const allWords = data.stages.flatMap(s => s.words || []);
+        const starred = getStarredList();
 
         if (selectedStageId) {
           const stg = data.stages.find(s => s.id === selectedStageId);
@@ -182,14 +213,17 @@
                 <button class="btn" id="btnBackStages" type="button">← Daftar Stage</button>
               </div>
               <div class="kana-grid">
-                ${stg.chars.map(c => `
+                ${stg.chars.map((c, idx) => {
+                  const st = isStarred(c);
+                  return `
                   <div class="kana-tile">
+                    <button class="tile-star ${st ? 'active' : ''}" data-cidx="${idx}" title="Bintangi huruf ini" type="button">${st ? '★' : '☆'}</button>
                     <div class="kana-big">${c.kana}</div>
                     <div class="kana-rom">${c.romaji}</div>
                     <div class="kana-sub">${c.strokes} guratan</div>
                     <div class="kana-note">${c.note}</div>
-                  </div>
-                `).join('')}
+                  </div>`;
+                }).join('')}
               </div>
               ${stg.words && stg.words.length ? `
                 <div style="margin-top:12px;">
@@ -206,20 +240,40 @@
             </div>
           `;
           document.getElementById('btnBackStages').onclick = () => { selectedStageId = null; renderLearn(); };
+          mainEl.querySelectorAll('.tile-star').forEach(btn => {
+            btn.onclick = () => {
+              const c = stg.chars[Number(btn.dataset.cidx)];
+              const now = toggleStar(c);
+              btn.classList.toggle('active', now);
+              btn.textContent = now ? '★' : '☆';
+            };
+          });
           document.getElementById('btnQuizK2R').onclick = () => startQuiz(stg, 'k2r');
           document.getElementById('btnQuizR2K').onclick = () => startQuiz(stg, 'r2k');
           return;
         }
 
+        const cLbl = gachaCount === 'all' ? `${allChars.length} soal` : `${resolveCount(allChars.length)} soal`;
+        const wLbl = gachaCount === 'all' ? `${allWords.length} kata` : `${resolveCount(allWords.length)} kata`;
+
         mainEl.innerHTML = `
           <div class="card pro-card">
-            <div class="pro-badge">⚡ Mode Pro · Gacha Semua (Tanpa Buka Stage)</div>
+            <div class="pro-badge">⚡ Mode Pro · Gacha Cepat</div>
             <h2 style="margin:2px 0 4px;font-size:1.08rem;">Udah hafal semua ${data.label}?</h2>
-            <p style="margin:0 0 10px;font-size:.83rem;color:var(--tx);opacity:.88;">Langsung gacha <b>semua ${allChars.length} huruf</b> atau <b>semua ${allWords.length} kata</b> satu per satu sampai habis. Setiap huruf pasti keluar tepat 1× tanpa terlewat!</p>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="btn btn-pr" id="btnProK2R" type="button">🎲 Semua Kana → Romaji (${allChars.length} soal)</button>
-              <button class="btn" id="btnProR2K" type="button">🎲 Semua Romaji → Kana (${allChars.length} soal)</button>
-              <button class="btn btn-ok" id="btnProWord" type="button" ${allWords.length < 2 ? 'disabled' : ''}>📖 Semua Kata (${allWords.length} soal)</button>
+            <p style="margin:0;font-size:.82rem;color:var(--tx);opacity:.88;">Pilih jumlah soal biar nggak kebanyakan, terus langsung gacha acak. Kamu juga bisa <b>★ bintangi</b> huruf yang masih lupa buat diulang nanti.</p>
+
+            <div class="count-row">
+              <span class="count-lbl">Jumlah:</span>
+              ${[10, 20, 30, 'all'].map(n => `
+                <button class="cnt-pill ${gachaCount === n ? 'active' : ''}" data-cnt="${n}" type="button">${n === 'all' ? `Semua (${allChars.length})` : `${n} Soal`}</button>
+              `).join('')}
+            </div>
+
+            <div class="pro-grid">
+              <button class="btn btn-pr" id="btnProK2R" type="button">🎲 Kana → Romaji (${cLbl})</button>
+              <button class="btn" id="btnProR2K" type="button">🎲 Romaji → Kana (${cLbl})</button>
+              <button class="btn btn-ok" id="btnProWord" type="button" ${allWords.length < 2 ? 'disabled' : ''}>📖 Gacha Kata (${wLbl})</button>
+              <button class="btn btn-st" id="btnProStar" type="button" ${starred.length < 1 ? 'disabled' : ''}>★ Gacha Bintang (${starred.length})</button>
             </div>
           </div>
 
@@ -242,10 +296,27 @@
             </div>
           </div>
         `;
-        document.getElementById('btnProK2R').onclick = () => runQuiz(shuffle(allChars), allChars, 'k2r', null, `Mode Pro · Semua ${data.label}`);
-        document.getElementById('btnProR2K').onclick = () => runQuiz(shuffle(allChars), allChars, 'r2k', null, `Mode Pro · Semua ${data.label}`);
+        mainEl.querySelectorAll('.cnt-pill').forEach(pill => {
+          pill.onclick = () => {
+            gachaCount = pill.dataset.cnt === 'all' ? 'all' : Number(pill.dataset.cnt);
+            renderLearn();
+          };
+        });
+        document.getElementById('btnProK2R').onclick = () => {
+          const qs = shuffle(allChars).slice(0, resolveCount(allChars.length));
+          runQuiz(qs, allChars, 'k2r', null, `Gacha Pro`);
+        };
+        document.getElementById('btnProR2K').onclick = () => {
+          const qs = shuffle(allChars).slice(0, resolveCount(allChars.length));
+          runQuiz(qs, allChars, 'r2k', null, `Gacha Pro`);
+        };
         if (allWords.length >= 2) {
-          document.getElementById('btnProWord').onclick = () => startWordQuiz(allWords, allWords.length, `Mode Pro · Semua Kata ${data.label}`);
+          document.getElementById('btnProWord').onclick = () => startWordQuiz(allWords, resolveCount(allWords.length), `Gacha Kata`);
+        }
+        if (starred.length >= 1) {
+          document.getElementById('btnProStar').onclick = () => {
+            runQuiz(shuffle(starred), allChars, 'k2r', null, `Gacha ★ Bintang`);
+          };
         }
         mainEl.querySelectorAll('.stage-btn:not(.locked)').forEach(b => {
           b.onclick = () => { selectedStageId = b.dataset.sid; renderLearn(); };
@@ -277,23 +348,43 @@
       }
 
       function renderReview() {
+        const starred = getStarredList();
         const weak = Object.values(state.chars).filter(c => c.script === currentScript && (c.ng > 0 || c.mastery < 80));
         weak.sort((a,b) => a.mastery - b.mastery);
+        const allChars = getData().stages.flatMap(s => s.chars);
+
         mainEl.innerHTML = `
           <div class="card">
-            <h2 style="margin:0 0 4px;font-size:1.1rem;">Review Huruf Lemah</h2>
-            <p style="margin:0 0 12px;color:var(--mu);font-size:.84rem;">Huruf yang masih sering salah bakal otomatis masuk ke sini buat dilatih ulang.</p>
+            <h2 style="margin:0 0 4px;font-size:1.1rem;">★ Huruf yang Dibintangi (${starred.length})</h2>
+            <p style="margin:0 0 10px;color:var(--mu);font-size:.84rem;">Tandai huruf dengan tombol <b>☆</b> saat belajar atau kuis biar muncul di sini.</p>
+            ${starred.length ? `
+              <div class="chip-list">
+                ${starred.map(s => `<span class="star-chip">★ ${s.kana} (${s.romaji})</span>`).join('')}
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                <button class="btn btn-pr" id="btnRevStarK2R" type="button">Kuis Bintang: Kana → Romaji</button>
+                <button class="btn" id="btnRevStarR2K" type="button">Romaji → Kana</button>
+              </div>
+            ` : `<p style="color:var(--mu);font-size:.86rem;margin:4px 0 0;">Belum ada huruf yang dibintangi di ${getData().label}.</p>`}
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 4px;font-size:1.1rem;">Huruf Sering Salah (${weak.length})</h2>
+            <p style="margin:0 0 10px;color:var(--mu);font-size:.84rem;">Huruf dengan akurasi di bawah 80% otomatis masuk ke daftar ini.</p>
             ${weak.length ? `
-              <div class="weak-list">
+              <div class="chip-list">
                 ${weak.map(w => `<span class="weak-chip">${w.kana} (${w.romaji}) · ${w.mastery}%</span>`).join('')}
               </div>
-              <button class="btn btn-pr" id="btnStartReview" style="margin-top:14px;" type="button">Mulai Review (${weak.length} huruf)</button>
-            ` : `<p style="color:var(--ok);font-weight:700;">Mantap! Belum ada huruf lemah di ${getData().label}.</p>`}
+              <button class="btn btn-pr" id="btnStartReview" style="margin-top:12px;" type="button">Mulai Review (${weak.length} huruf)</button>
+            ` : `<p style="color:var(--ok);font-weight:700;margin:4px 0 0;">Mantap! Belum ada huruf lemah di ${getData().label}.</p>`}
           </div>
         `;
+        if (starred.length >= 1) {
+          document.getElementById('btnRevStarK2R').onclick = () => runQuiz(shuffle(starred), allChars, 'k2r', null, 'Review ★ Bintang');
+          document.getElementById('btnRevStarR2K').onclick = () => runQuiz(shuffle(starred), allChars, 'r2k', null, 'Review ★ Bintang');
+        }
         if (weak.length >= 1) {
           document.getElementById('btnStartReview').onclick = () => {
-            const allChars = getData().stages.flatMap(s => s.chars);
             runQuiz(shuffle(weak.map(w => ({ kana: w.kana, romaji: w.romaji }))), allChars, 'k2r', null, 'Review Huruf Lemah');
           };
         }
@@ -322,11 +413,12 @@
           </div>
         `;
         document.getElementById('btnResetKana').onclick = () => {
-          if (!confirm(`Yakin reset progres ${data.label}?`)) return;
+          if (!confirm(`Yakin reset progres ${data.label} (termasuk bintang)?`)) return;
           const prefix = currentScript === 'hiragana' ? 'h-' : 'k-';
           state.unlocked[currentScript] = [currentScript === 'hiragana' ? 'h-vokal' : 'k-vokal'];
           Object.keys(state.passed).forEach(k => { if (k.startsWith(prefix)) delete state.passed[k]; });
           Object.keys(state.chars).forEach(k => { if (k.startsWith(currentScript + '_')) delete state.chars[k]; });
+          Object.keys(state.stars).forEach(k => { if (k.startsWith(currentScript + '_')) delete state.stars[k]; });
           saveState();
           renderProgress();
         };
@@ -358,8 +450,9 @@
           const opts = shuffle([item, ...wrong]);
           mainEl.innerHTML = `
             <div class="card">
-              <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mu);font-weight:700;">
-                <span>${label} · ${idx + 1} / ${qs.length}</span><span>Skor: ${score}</span>
+              <div class="quiz-head">
+                <span>${label} · ${idx + 1} / ${qs.length}</span>
+                <span>Skor: ${score}</span>
               </div>
               <div class="prog-track"><div class="prog-fill" style="width:${Math.round(((idx+1)/qs.length)*100)}%"></div></div>
               <div class="q-prompt">${item.w}</div>
@@ -401,14 +494,19 @@
         let idx = 0, score = 0;
         function show() {
           const item = qs[idx];
+          const st = isStarred(item);
           const wrong = shuffle(dPool.filter(c => c.kana !== item.kana)).slice(0, 3);
           const opts = shuffle([item, ...wrong]);
           const prompt = mode === 'k2r' ? item.kana : item.romaji;
           const correctVal = mode === 'k2r' ? item.romaji : item.kana;
           mainEl.innerHTML = `
             <div class="card">
-              <div style="display:flex;justify-content:space-between;font-size:.82rem;color:var(--mu);font-weight:700;">
-                <span>${label} · ${idx + 1} / ${qs.length}</span><span>Skor: ${score}</span>
+              <div class="quiz-head">
+                <span>${label} · ${idx + 1} / ${qs.length}</span>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span>Skor: ${score}</span>
+                  <button class="q-star-btn ${st ? 'active' : ''}" id="btnQStar" type="button">${st ? '★ Dibintangi' : '☆ Bintang'}</button>
+                </div>
               </div>
               <div class="prog-track"><div class="prog-fill" style="width:${Math.round(((idx+1)/qs.length)*100)}%"></div></div>
               <div class="q-prompt ${mode === 'r2k' ? 'text' : ''}">${prompt}</div>
@@ -422,6 +520,11 @@
               <div id="fb"></div>
             </div>
           `;
+          document.getElementById('btnQStar').onclick = (e) => {
+            const now = toggleStar(item);
+            e.target.classList.toggle('active', now);
+            e.target.textContent = now ? '★ Dibintangi' : '☆ Bintang';
+          };
           mainEl.querySelectorAll('.opt').forEach(btn => {
             btn.onclick = () => {
               const ok = btn.dataset.ans === correctVal;
