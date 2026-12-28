@@ -126,3 +126,78 @@ footer a:hover{text-decoration:underline}
         <button type="button" class="fb-star on" data-r="1">★</button>
         <button type="button" class="fb-star on" data-r="2">★</button>
         <button type="button" class="fb-star on" data-r="3">★</button>
+        <button type="button" class="fb-star on" data-r="4">★</button>
+        <button type="button" class="fb-star on" data-r="5">★</button>
+      </div>
+
+      <textarea class="fb-txt" id="fbMsg" placeholder="Tulis pengalaman, kritik, saran, atau fitur yang pengen ditambah..."></textarea>
+      <button type="button" class="fb-btn" id="fbSend">Kirim Feedback →</button>
+    </div>
+
+    <div class="fb-done" id="fbDone">
+      <div class="big">💖</div>
+      <div style="font-weight:800;font-size:1.05rem;margin-bottom:4px;">Terima kasih banyak!</div>
+      <div style="font-size:.84rem;color:var(--mu);">Feedback kamu sudah tercatat dan sangat membantu SB30 berkembang.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div><b>100% gratis, tanpa biaya apa pun.</b><br>Mohon dukungannya ya! Kalau ada kendala atau masukan fitur, langsung DM TikTok <a href="https://www.tiktok.com/@andoriyasu" target="_blank" rel="noopener">@andoriyasu</a>.</div>
+    <div class="tiny">Progres &amp; rekor skor tersimpan lokal di perangkat masing-masing (tidak terlihat orang lain).</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeX_2RuLDxmfB515J4xmfCR6l4WIZIW_deja6uN_zpT7qirfQ/formResponse';
+  const ENTRY_TYPE = 'entry.2003106901';
+  const ENTRY_RATING = 'entry.393249481';
+  const ENTRY_MSG = 'entry.1365866442';
+
+  let selectedType = 'Suka / Apresiasi';
+  let selectedRating = 5;
+
+  document.querySelectorAll('.fb-type').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.fb-type').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedType = btn.dataset.val;
+    };
+  });
+
+  const stars = document.querySelectorAll('.fb-star');
+  stars.forEach(s => {
+    s.onclick = () => {
+      selectedRating = Number(s.dataset.r);
+      stars.forEach(st => st.classList.toggle('on', Number(st.dataset.r) <= selectedRating));
+    };
+  });
+
+  document.getElementById('fbSend').onclick = async () => {
+    const btn = document.getElementById('fbSend');
+    const msg = document.getElementById('fbMsg').value.trim();
+    if (!msg && selectedRating < 5) {
+      document.getElementById('fbMsg').focus();
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Mengirim...';
+
+    const body = new URLSearchParams();
+    body.append(ENTRY_TYPE, selectedType);
+    body.append(ENTRY_RATING, selectedRating);
+    body.append(ENTRY_MSG, msg || '(Tanpa pesan)');
+
+    try {
+      await fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body });
+      document.getElementById('fbFormWrap').style.display = 'none';
+      document.getElementById('fbDone').style.display = 'block';
+    } catch {
+      btn.disabled = false;
+      btn.textContent = 'Gagal, coba lagi';
+    }
+  };
+})();
+</script>
+</body>
+</html>
