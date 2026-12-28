@@ -6,26 +6,199 @@
   <title>Try Out Mini · NIHONGO SB30</title>
   <link rel="stylesheet" href="style.css" />
   <style>
-    .to-wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 60px; }
-    .to-card { background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-    .to-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-    .to-back { text-decoration: none; font-weight: 600; color: #374151; font-size: 14px; }
-    .to-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin: 12px 0; }
-    .to-bab-item { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid #e5e7eb; border-radius: 10px; cursor: pointer; font-size: 14px; background: #f9fafb; }
-    .to-bab-item:has(input:checked) { border-color: #2563eb; background: #eff6ff; font-weight: 600; }
-    .to-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 12px; }
-    .to-btn { padding: 9px 14px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-weight: 600; font-size: 14px; }
-    .to-btn-primary { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .to-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .to-select { padding: 8px 10px; border-radius: 10px; border: 1px solid #d1d5db; font-size: 14px; background: #fff; }
-    .to-jp { white-space: pre-line; font-size: 17px; line-height: 1.9; background: #f8fafc; padding: 12px; border-radius: 10px; margin: 10px 0; }
-    .to-opt { display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; border-radius: 10px; border: 1px solid #d1d5db; background: #fff; cursor: pointer; font-size: 15px; }
-    .to-opt.selected { border-color: #2563eb; background: #eff6ff; }
-    .to-opt.correct { border-color: #16a34a; background: #dcfce7; }
-    .to-opt.wrong { border-color: #dc2626; background: #fee2e2; }
-    .to-exp { font-size: 13.5px; background: #f8fafc; border-left: 4px solid #2563eb; padding: 10px 12px; border-radius: 6px; margin-top: 10px; }
-    .to-exp div { margin: 4px 0; }
-    .to-badge { display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 99px; background: #e0e7ff; color: #1e40af; font-weight: 600; }
+    :root {
+      --bg: #0f141e;
+      --card: #161d2b;
+      --card-hover: #1d2638;
+      --border: #2a3447;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .to-wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+    .to-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .to-back {
+      text-decoration: none;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .to-back:hover { opacity: 1; color: #93c5fd; }
+
+    .to-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .to-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+    .to-bab-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 13.5px;
+      background: #121826;
+      color: var(--text);
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .to-bab-item:hover {
+      background: var(--card-hover);
+      border-color: #3b4a66;
+    }
+    .to-bab-item input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--primary);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .to-bab-item:has(input:checked) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .to-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .to-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #1e2636;
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .to-btn:hover { background: #263147; border-color: #3e4d6b; }
+    .to-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .to-btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .to-btn-primary:hover { background: var(--primary-hover); }
+
+    .to-select {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+      background: #121826;
+      color: var(--text);
+      outline: none;
+    }
+    .to-select:focus { border-color: var(--primary); }
+
+    .to-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .to-jp {
+      white-space: pre-line;
+      font-size: 17px;
+      line-height: 1.95;
+      background: #101622;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+    .to-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #121826;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .to-opt:hover { background: var(--card-hover); border-color: #3e4d6b; }
+    .to-opt.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .to-opt.correct { border-color: var(--green); background: var(--green-soft); }
+    .to-opt.wrong { border-color: var(--red); background: var(--red-soft); }
+
+    .to-exp {
+      font-size: 13.5px;
+      background: #101622;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-top: 12px;
+      color: #e5e7eb;
+    }
+    .to-exp div { margin: 5px 0; }
+
+    .to-badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      font-weight: 600;
+    }
+    .to-count {
+      font-size: 13px;
+      color: var(--muted);
+      margin-left: auto;
+    }
     .hide-furi rt { display: none; }
   </style>
 </head>
@@ -37,19 +210,20 @@
     </div>
 
     <div class="to-card" id="setupView">
-      <h2 style="margin:0 0 6px;">Try Out Mini (By Request)</h2>
-      <p style="margin:0 0 12px;color:#4b5563;font-size:14px;">Pilih bab yang mau diacak, atur jumlah soal, lalu mulai.</p>
+      <h2 style="margin:0 0 6px;font-size:22px;">Try Out Mini (By Request)</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:14px;">Pilih bab yang mau diacak, atur jumlah soal, lalu mulai.</p>
 
       <div class="to-row" style="margin-bottom:8px;">
         <button class="to-btn" id="btnAll" type="button">Pilih Semua</button>
         <button class="to-btn" id="btnClear" type="button">Hapus Pilihan</button>
-        <button class="to-btn" id="btnLast4" type="button">Bab 7–10</button>
+        <button class="to-btn" id="btnLast5" type="button">5 Bab Terakhir</button>
+        <span class="to-count" id="selectedCount">0 bab dipilih</span>
       </div>
 
       <div class="to-grid" id="babList"></div>
 
-      <div class="to-row">
-        <label style="font-size:14px;font-weight:600;">Jumlah Soal:
+      <div class="to-row" style="border-top:1px solid var(--border);padding-top:14px;">
+        <label class="to-label">Jumlah Soal:
           <select class="to-select" id="jumlahSoal">
             <option value="10">10 Soal</option>
             <option value="15">15 Soal</option>
@@ -59,7 +233,7 @@
             <option value="50">50 Soal</option>
           </select>
         </label>
-        <label style="font-size:14px;font-weight:600;">Mode:
+        <label class="to-label">Mode:
           <select class="to-select" id="modeKuis">
             <option value="latihan">Latihan (Pembahasan Langsung)</option>
             <option value="simulasi">Simulasi (Skor di Akhir)</option>
@@ -69,19 +243,19 @@
 
       <div class="to-row" style="margin-top:16px;">
         <button class="to-btn to-btn-primary" id="btnStart" type="button">Mulai Try Out</button>
-        <span id="statusText" style="font-size:13px;color:#6b7280;"></span>
+        <span id="statusText" style="font-size:13px;color:var(--muted);"></span>
       </div>
     </div>
 
     <div class="to-card" id="quizView" style="display:none;">
       <div class="to-top">
         <span class="to-badge" id="qMeta"></span>
-        <span style="font-weight:700;font-size:14px;" id="qProg"></span>
+        <span style="font-weight:700;font-size:14px;color:var(--muted);" id="qProg"></span>
       </div>
       <h3 style="margin:6px 0;" id="qTitle"></h3>
-      <p style="margin:6px 0;color:#374151;font-size:14.5px;" id="qIntro"></p>
+      <p style="margin:6px 0;color:#d1d5db;font-size:14.5px;" id="qIntro"></p>
       <div class="to-jp" id="qJp"></div>
-      <p style="margin:8px 0;font-weight:600;" id="qAsk"></p>
+      <p style="margin:10px 0;font-weight:600;" id="qAsk"></p>
       <div id="qOpts"></div>
       <div class="to-exp" id="qExp" style="display:none;"></div>
       <div class="to-row" style="justify-content:space-between;margin-top:16px;">
@@ -92,7 +266,7 @@
 
     <div class="to-card" id="resultView" style="display:none;">
       <h2 style="margin:0 0 6px;">Hasil Try Out Mini</h2>
-      <p style="font-size:24px;font-weight:800;margin:8px 0;" id="resScore"></p>
+      <p style="font-size:26px;font-weight:800;margin:8px 0;color:#93c5fd;" id="resScore"></p>
       <div class="to-row" style="margin-bottom:16px;">
         <button class="to-btn to-btn-primary" id="btnRetry" type="button">Atur Try Out Baru</button>
       </div>
@@ -108,6 +282,7 @@
     const quizView = document.getElementById('quizView');
     const resultView = document.getElementById('resultView');
     const statusText = document.getElementById('statusText');
+    const selectedCountEl = document.getElementById('selectedCount');
 
     let showFuri = true;
     let pool = [];
@@ -129,13 +304,23 @@
       return a;
     }
 
+    function updateSelectedCount() {
+      const total = babListEl.querySelectorAll('input:checked').length;
+      selectedCountEl.textContent = `${total} bab dipilih`;
+      if (total > 0) statusText.textContent = '';
+    }
+
     function renderDaftarBab() {
       babListEl.innerHTML = daftarBab.map(b => `
         <label class="to-bab-item">
-          <input type="checkbox" value="${b.bab}" checked />
+          <input type="checkbox" value="${b.bab}" />
           <span>Bab ${b.bab} · ${b.judul}</span>
         </label>
       `).join('');
+      babListEl.querySelectorAll('input').forEach(i => {
+        i.addEventListener('change', updateSelectedCount);
+      });
+      updateSelectedCount();
     }
     renderDaftarBab();
 
@@ -144,12 +329,22 @@
       document.body.classList.toggle('hide-furi', !showFuri);
       e.target.textContent = 'Furigana: ' + (showFuri ? 'ON' : 'OFF');
     };
-    document.getElementById('btnAll').onclick = () => babListEl.querySelectorAll('input').forEach(i => i.checked = true);
-    document.getElementById('btnClear').onclick = () => babListEl.querySelectorAll('input').forEach(i => i.checked = false);
-    document.getElementById('btnLast4').onclick = () => babListEl.querySelectorAll('input').forEach(i => {
-      const n = Number(i.value);
-      i.checked = n >= 7 && n <= 10;
-    });
+    document.getElementById('btnAll').onclick = () => {
+      babListEl.querySelectorAll('input').forEach(i => i.checked = true);
+      updateSelectedCount();
+    };
+    document.getElementById('btnClear').onclick = () => {
+      babListEl.querySelectorAll('input').forEach(i => i.checked = false);
+      updateSelectedCount();
+    };
+    document.getElementById('btnLast5').onclick = () => {
+      const nums = daftarBab.map(b => b.bab).sort((a, b) => a - b);
+      const last5 = new Set(nums.slice(-5));
+      babListEl.querySelectorAll('input').forEach(i => {
+        i.checked = last5.has(Number(i.value));
+      });
+      updateSelectedCount();
+    };
 
     function loadScript(src) {
       return new Promise((resolve, reject) => {
@@ -163,7 +358,10 @@
 
     document.getElementById('btnStart').onclick = async () => {
       const selected = Array.from(babListEl.querySelectorAll('input:checked')).map(i => Number(i.value));
-      if (!selected.length) { statusText.textContent = 'Pilih minimal 1 bab dulu.'; return; }
+      if (!selected.length) {
+        statusText.textContent = 'Pilih minimal 1 bab dulu.';
+        return;
+      }
 
       const btn = document.getElementById('btnStart');
       btn.disabled = true;
@@ -257,8 +455,8 @@
         const userAns = answers[i] !== null ? 'ABCD'[answers[i]] : '-';
         const expHtml = Array.isArray(q.e) ? q.e.map((t, k) => `<div><strong>${'ABCD'[k]}.</strong> ${formatFuri(t)}</div>`).join('') : '';
         return `
-          <div style="border-top:1px solid #e5e7eb;padding:12px 0;">
-            <div style="font-size:13px;font-weight:700;color:${ok ? '#16a34a' : '#dc2626'};">
+          <div style="border-top:1px solid var(--border);padding:14px 0;">
+            <div style="font-size:13px;font-weight:700;color:${ok ? 'var(--green)' : 'var(--red)'};">
               No. ${i + 1} (Bab ${q._bab}) — ${ok ? 'BENAR' : 'SALAH'} · Jawaban kamu: ${userAns} · Kunci: ${'ABCD'[q.k]}
             </div>
             <div class="to-jp" style="font-size:15px;">${formatFuri(q.j || '')}</div>
