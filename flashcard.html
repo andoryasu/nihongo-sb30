@@ -25,7 +25,7 @@
       font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
       line-height:1.5;-webkit-tap-highlight-color:transparent
     }
-    .wrap{max-width:740px;margin:0 auto;padding:16px 12px 56px}
+    .wrap{max-width:740px;margin:0 auto;padding:16px 12px 140px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
     .back{text-decoration:none;color:var(--tx);font-weight:700;font-size:.9rem}
     .card-box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:12px}
@@ -86,8 +86,50 @@
     .bab-name{font-weight:700;line-height:1.3}
     .bab-sub{font-size:.73rem;color:var(--mu)}
 
+    /* Sticky Floating Action Bar */
+    .sticky-bar{
+      position:fixed;left:0;right:0;bottom:0;z-index:50;
+      padding:10px 12px calc(12px + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+      border-top:1px solid var(--bd);box-shadow:0 -6px 20px rgba(0,0,0,.08);
+      transform:translateY(115%);transition:transform .24s cubic-bezier(.2,.85,.25,1)
+    }
+    @media(prefers-color-scheme:dark){
+      .sticky-bar{background:rgba(23,30,39,.94);box-shadow:0 -6px 24px rgba(0,0,0,.35)}
+    }
+    .sticky-bar.show{transform:translateY(0)}
+    .sticky-inner{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+    .sticky-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .sticky-count{font-size:.82rem;font-weight:800;color:var(--tx)}
+    .timer-pills{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+    .t-pill{
+      padding:4px 9px;border-radius:99px;border:1px solid var(--bd);background:var(--bg);
+      color:var(--mu);font-size:.74rem;font-weight:700;cursor:pointer;transition:all .15s
+    }
+    .t-pill.active{border-color:var(--pr);background:var(--prbg);color:var(--pr)}
+    .custom-timer-row{
+      display:none;align-items:center;justify-content:flex-end;gap:6px;
+      font-size:.76rem;color:var(--mu);font-weight:700
+    }
+    .custom-timer-row.show{display:flex}
+    .custom-timer-input{
+      width:62px;padding:4px 8px;border-radius:8px;border:1.5px solid var(--pr);
+      background:var(--card);color:var(--tx);font-weight:800;font-size:.82rem;
+      text-align:center;outline:none
+    }
+    .sticky-actions{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
+    .sticky-actions .btn{padding:11px 12px;font-size:.9rem;border-radius:11px;text-align:center}
+
     /* Study View */
     .meta-bar{display:flex;justify-content:space-between;align-items:center;font-size:.84rem;font-weight:700;color:var(--mu);margin-bottom:8px;gap:8px;flex-wrap:wrap}
+    .meta-right{display:flex;align-items:center;gap:8px}
+    .timer-badge{
+      display:none;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;
+      background:var(--prbg);color:var(--pr);font-size:.78rem;font-weight:800;font-variant-numeric:tabular-nums
+    }
+    .timer-badge.show{display:inline-flex}
+    .timer-badge.urgent{background:var(--ngbg);color:var(--ng);animation:pulse 1s infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.65}}
     .prog-track{height:7px;background:var(--bd);border-radius:99px;overflow:hidden;margin-bottom:14px}
     .prog-fill{height:100%;background:var(--pr);transition:width .25s ease}
 
@@ -196,18 +238,17 @@
 
       <div class="grid" id="babList"></div>
 
-      <div class="row" style="margin-top:14px;">
-        <button class="btn btn-pr" id="btnStart" type="button">Mulai Flashcard</button>
-        <button class="btn" id="btnStartShuffle" type="button">Mulai &amp; Acak</button>
-        <span id="statusText" style="font-size:.84rem;color:var(--mu);"></span>
-      </div>
+      <div id="statusText" style="font-size:.84rem;color:var(--mu);margin-top:8px;"></div>
     </div>
 
     <!-- STUDY -->
     <div id="studyView" style="display:none;">
       <div class="meta-bar">
         <span id="progText">1 / 10</span>
-        <span id="scoreText">Hafal: 0 · Belum: 0</span>
+        <div class="meta-right">
+          <span class="timer-badge" id="timerBadge">⏱ 05:00</span>
+          <span id="scoreText">Hafal: 0 · Belum: 0</span>
+        </div>
       </div>
       <div class="prog-track"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
 
@@ -251,6 +292,31 @@
     </div>
   </div>
 
+  <!-- STICKY FLOATING ACTION BAR -->
+  <div class="sticky-bar" id="stickyBar" aria-hidden="true">
+    <div class="sticky-inner">
+      <div class="sticky-top">
+        <span class="sticky-count" id="stickyCount">1 bab dipilih</span>
+        <div class="timer-pills" role="group" aria-label="Pilih Timer">
+          <button type="button" class="t-pill active" data-min="0">Tanpa</button>
+          <button type="button" class="t-pill" data-min="3">3m</button>
+          <button type="button" class="t-pill" data-min="5">5m</button>
+          <button type="button" class="t-pill" data-min="7">7m</button>
+          <button type="button" class="t-pill" data-min="custom">Custom</button>
+        </div>
+      </div>
+      <div class="custom-timer-row" id="customTimerRow">
+        <span>Durasi custom:</span>
+        <input type="number" id="customTimerInput" class="custom-timer-input" min="1" max="60" value="10" inputmode="numeric" />
+        <span>menit</span>
+      </div>
+      <div class="sticky-actions">
+        <button class="btn btn-pr" id="btnStart" type="button">Mulai Flashcard</button>
+        <button class="btn" id="btnStartShuffle" type="button">🔀 Acak</button>
+      </div>
+    </div>
+  </div>
+
   <script src="data/kotoba/daftar-kotoba.js"></script>
   <script src="js/storage-manager.js"></script>
   <script src="js/progress-manager.js"></script>
@@ -266,6 +332,11 @@
       const resumeBox = document.getElementById('resumeBox');
       const resumeMeta = document.getElementById('resumeMeta');
       const statusText = document.getElementById('statusText');
+      const stickyBar = document.getElementById('stickyBar');
+      const stickyCount = document.getElementById('stickyCount');
+      const timerBadge = document.getElementById('timerBadge');
+      const customTimerRow = document.getElementById('customTimerRow');
+      const customTimerInput = document.getElementById('customTimerInput');
 
       const cardSwipe = document.getElementById('cardSwipe');
       const cardFlip = document.getElementById('cardFlip');
@@ -285,6 +356,10 @@
 
       let onlyStar = false;
       let onlyMissed = false;
+      let selectedTimerMin = 0;
+      let timerInterval = null;
+      let remainingSec = 0;
+
       let selectedBabs = [];
       let fullDeck = [];
       let queue = [];
@@ -301,6 +376,65 @@
           [a[i], a[j]] = [a[j], a[i]];
         }
         return a;
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, sec);
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      function getSelectedTimerMin() {
+        const activePill = document.querySelector('.t-pill.active');
+        if (!activePill) return 0;
+        if (activePill.dataset.min === 'custom') {
+          const val = parseInt(customTimerInput.value, 10);
+          if (isNaN(val) || val < 1) return 1;
+          return Math.min(val, 60);
+        }
+        return Number(activePill.dataset.min || 0);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerBadge.classList.remove('show', 'urgent');
+      }
+
+      function startTimer(minutes) {
+        stopTimer();
+        if (!minutes || minutes <= 0) return;
+        remainingSec = minutes * 60;
+        timerBadge.textContent = `⏱ ${formatTime(remainingSec)}`;
+        timerBadge.classList.add('show');
+        timerBadge.classList.toggle('urgent', remainingSec <= 60);
+
+        timerInterval = setInterval(() => {
+          remainingSec--;
+          timerBadge.textContent = `⏱ ${formatTime(remainingSec)}`;
+          timerBadge.classList.toggle('urgent', remainingSec <= 60);
+          if (remainingSec <= 0) {
+            stopTimer();
+            showDone(true);
+          }
+        }, 1000);
+      }
+
+      function updateStickyBar() {
+        const checked = babListEl.querySelectorAll('input:checked');
+        const count = checked.length;
+        const onSetup = setupView.style.display !== 'none';
+        if (onSetup && count > 0) {
+          stickyCount.textContent = count === 1 ? '1 bab dipilih' : `${count} bab dipilih`;
+          stickyBar.classList.add('show');
+          stickyBar.setAttribute('aria-hidden', 'false');
+        } else {
+          stickyBar.classList.remove('show');
+          stickyBar.setAttribute('aria-hidden', 'true');
+        }
       }
 
       function refreshStats() {
@@ -330,7 +464,32 @@
             </label>
           `;
         }).join('');
+        updateStickyBar();
       }
+
+      babListEl.addEventListener('change', (e) => {
+        if (e.target && e.target.matches('input[type="checkbox"]')) {
+          statusText.textContent = '';
+          updateStickyBar();
+        }
+      });
+
+      document.querySelectorAll('.t-pill').forEach((pill) => {
+        pill.onclick = () => {
+          document.querySelectorAll('.t-pill').forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          const isCustom = pill.dataset.min === 'custom';
+          customTimerRow.classList.toggle('show', isCustom);
+          if (isCustom) {
+            setTimeout(() => customTimerInput.focus(), 50);
+          }
+          selectedTimerMin = getSelectedTimerMin();
+        };
+      });
+
+      customTimerInput.addEventListener('input', () => {
+        selectedTimerMin = getSelectedTimerMin();
+      });
 
       function checkResumeBanner() {
         const s = PM.getSessionState();
@@ -354,8 +513,14 @@
         PM.savePrefs({ ...PM.getPrefs(), showFuri });
       };
 
-      document.getElementById('btnAll').onclick = () => babListEl.querySelectorAll('input').forEach((i) => { i.checked = true; });
-      document.getElementById('btnClear').onclick = () => babListEl.querySelectorAll('input').forEach((i) => { i.checked = false; });
+      document.getElementById('btnAll').onclick = () => {
+        babListEl.querySelectorAll('input').forEach((i) => { i.checked = true; });
+        updateStickyBar();
+      };
+      document.getElementById('btnClear').onclick = () => {
+        babListEl.querySelectorAll('input').forEach((i) => { i.checked = false; });
+        updateStickyBar();
+      };
 
       document.getElementById('btnOnlyStar').onclick = (e) => {
         onlyStar = !onlyStar;
@@ -408,6 +573,7 @@
           statusText.textContent = 'Pilih minimal 1 bab dulu.';
           return;
         }
+        selectedTimerMin = getSelectedTimerMin();
         statusText.className = '';
         statusText.textContent = 'Memuat kotoba...';
         try {
@@ -433,8 +599,10 @@
           setupView.style.display = 'none';
           doneView.style.display = 'none';
           studyView.style.display = 'block';
+          updateStickyBar();
           persistSession();
           renderCard();
+          startTimer(selectedTimerMin);
         } catch (err) {
           statusText.className = 'error-msg';
           statusText.textContent = err.message;
@@ -452,6 +620,7 @@
       document.getElementById('btnResume').onclick = async () => {
         const s = PM.getSessionState();
         if (!s) return;
+        selectedTimerMin = getSelectedTimerMin();
         statusText.textContent = 'Memulihkan sesi...';
         try {
           const collected = await fetchBabs(s.babs);
@@ -474,7 +643,9 @@
           setupView.style.display = 'none';
           doneView.style.display = 'none';
           studyView.style.display = 'block';
+          updateStickyBar();
           renderCard();
+          startTimer(selectedTimerMin);
         } catch {
           statusText.className = 'error-msg';
           statusText.textContent = 'Gagal memulihkan sesi.';
@@ -554,7 +725,7 @@
           idx++;
           flipped = false;
           answerLock = false;
-          if (idx >= queue.length) showDone();
+          if (idx >= queue.length) showDone(false);
           else {
             persistSession();
             renderCard();
@@ -562,7 +733,8 @@
         }, 160);
       }
 
-      function showDone() {
+      function showDone(timeUp) {
+        stopTimer();
         PM.clearSessionState();
         missed = [];
         let knownCount = 0;
@@ -572,13 +744,20 @@
         }
         studyView.style.display = 'none';
         doneView.style.display = 'block';
+        updateStickyBar();
         refreshStats();
         renderBabList();
 
         const ngLen = missed.length;
         const skippedLen = queue.length - knownCount - ngLen;
-        document.getElementById('doneTitle').textContent = (ngLen === 0 && skippedLen === 0) ? 'Mantap! 100% Hafal 🎉' : 'Putaran Selesai!';
-        document.getElementById('doneStats').textContent = `Hafal: ${knownCount} kartu · Belum hafal: ${ngLen} kartu` + (skippedLen > 0 ? ` · Dilewati: ${skippedLen}` : '');
+        if (timeUp) {
+          document.getElementById('doneTitle').textContent = '⏱ Waktu Habis!';
+        } else {
+          document.getElementById('doneTitle').textContent = (ngLen === 0 && skippedLen === 0) ? 'Mantap! 100% Hafal 🎉' : 'Putaran Selesai!';
+        }
+        document.getElementById('doneStats').textContent =
+          `Hafal: ${knownCount} kartu · Belum hafal: ${ngLen} kartu` +
+          (skippedLen > 0 ? ` · Belum terjawab: ${skippedLen}` : '');
         const btnRep = document.getElementById('btnRepeatNg');
         if (ngLen > 0) {
           btnRep.style.display = 'inline-block';
@@ -605,7 +784,7 @@
           flipped = false;
           persistSession();
           renderCard();
-        } else showDone();
+        } else showDone(false);
       };
       document.getElementById('btnShuffleNow').onclick = () => {
         const restQ = queue.slice(idx);
@@ -619,19 +798,23 @@
         renderCard();
       };
       document.getElementById('btnBackSetup').onclick = () => {
+        stopTimer();
         persistSession();
         studyView.style.display = 'none';
         setupView.style.display = 'block';
         refreshStats();
         renderBabList();
         checkResumeBanner();
+        updateStickyBar();
       };
       document.getElementById('btnDoneSetup').onclick = () => {
+        stopTimer();
         doneView.style.display = 'none';
         setupView.style.display = 'block';
         refreshStats();
         renderBabList();
         checkResumeBanner();
+        updateStickyBar();
       };
       document.getElementById('btnRepeatNg').onclick = () => {
         queue = shuffle(missed);
@@ -643,6 +826,7 @@
         studyView.style.display = 'block';
         persistSession();
         renderCard();
+        startTimer(selectedTimerMin);
       };
       document.getElementById('btnRestartAll').onclick = () => {
         queue = shuffle(fullDeck);
@@ -654,9 +838,10 @@
         studyView.style.display = 'block';
         persistSession();
         renderCard();
+        startTimer(selectedTimerMin);
       };
 
-      // Swipe & Flip (dengan pointer capture, lock anti double-count, dan handle pointercancel)
+      // Swipe & Flip (pointer capture + anti double-count + pointercancel)
       let startX = 0, startY = 0, currentX = 0, dragging = false, activePointerId = null;
 
       cardSwipe.addEventListener('pointerdown', (e) => {
