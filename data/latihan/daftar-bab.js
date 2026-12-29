@@ -13,5 +13,10 @@ window.DAFTAR_BAB = [
   { bab: 12, judul: 'Bentuk Lampau & Perbandingan', jumlahSoal: 20, file: 'data/latihan/bab12.js', storageKey: 'jft_bab12_state_v1' },
   { bab: 13, judul: 'Keinginan & Tujuan Pergi', jumlahSoal: 20, file: 'data/latihan/bab13.js', storageKey: 'jft_bab13_state_v1' },
   { bab: 14, judul: 'Bentuk-Te & Permintaan', jumlahSoal: 20, file: 'data/latihan/bab14.js', storageKey: 'jft_bab14_state_v1' },
-  { bab: 15, judul: 'Minta Izin, Larangan & Status', jumlahSoal: 20, file: 'data/latihan/bab15.js', storageKey: 'jft_bab15_state_v1' }
+  { bab: 15, judul: 'Minta Izin, Larangan & Status', jumlahSoal: 20, file: 'data/latihan/bab15.js', storageKey: 'jft_bab15_state_v1' },
+  { bab: 16, judul: 'Menyambung Kalimat, Urutan Kegiatan & Ciri Khusus', jumlahSoal: 20, file: 'data/latihan/bab16.js', storageKey: 'jft_bab16_state_v1' },
+  { bab: 17, judul: 'Bentuk-Nai, Larangan, Keharusan & Batas Waktu', jumlahSoal: 20, file: 'data/latihan/bab17.js', storageKey: 'jft_bab17_state_v1' },
+  { bab: 18, judul: 'Bentuk Kamus, Kemampuan & Sebelum', jumlahSoal: 20, file: 'data/latihan/bab18.js', storageKey: 'jft_bab18_state_v1' },
+  { bab: 19, judul: 'Bentuk-Ta, Pengalaman & Perubahan Kondisi', jumlahSoal: 20, file: 'data/latihan/bab19.js', storageKey: 'jft_bab19_state_v1' },
+  { bab: 20, judul: 'Bentuk Biasa (普通形) & Percakapan Santai', jumlahSoal: 20, file: 'data/latihan/bab20.js', storageKey: 'jft_bab20_state_v1' }
 ];
