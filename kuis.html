@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8SM6P8L650"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8SM6P8L650');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Latihan Soal Bahasa Jepang — SB30</title>
 <style>
-:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#5f6b7a;--bd:#dce2ea;--pr:#2558d9;--prbg:#eef3ff;--ok:#157a4c;--okbg:#e8f7ef;--no:#c22d38;--nobg:#fdecef;--sel:#2558d9;--selbg:#eef3ff}
-@media(prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#171e27;--tx:#e8edf3;--mu:#98a5b5;--bd:#2a3441;--pr:#5b8cff;--prbg:#1b2740;--ok:#34b87a;--okbg:#132b20;--no:#ef616b;--nobg:#331a1f;--sel:#5b8cff;--selbg:#1b2740}}
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mu:#5f6b7a;--bd:#dce2ea;--pr:#2558d9;--prbg:#eef3ff;--ok:#157a4c;--okbg:#e8f7ef;--no:#c22d38;--nobg:#fdecef;--sel:#2558d9;--selbg:#eef3ff;--tl:#0f766e;--tlbg:#e6f7f5;--tlbd:#99e2d8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#171e27;--tx:#e8edf3;--mu:#98a5b5;--bd:#2a3441;--pr:#5b8cff;--prbg:#1b2740;--ok:#34b87a;--okbg:#132b20;--no:#ef616b;--nobg:#331a1f;--sel:#5b8cff;--selbg:#1b2740;--tl:#14b8a6;--tlbg:#0f2e2b;--tlbd:#1e5f58}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.55;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:720px;margin:0 auto;padding:12px 12px 32px}
@@ -19,6 +28,8 @@ header p{margin:0;color:var(--mu);font-size:.82rem}
 .btn:active{transform:scale(.98)}
 .btn.sm{padding:5px 10px;font-size:.78rem}
 .btn.on,.btn.primary{background:var(--pr);border-color:var(--pr);color:#fff}
+.btn.prev{background:var(--bg);border-color:var(--bd);color:var(--tx)}
+.btn.next{background:var(--tlbg);border-color:var(--tlbd);color:var(--tl);font-weight:700}
 .btn.danger{color:var(--no)}
 .btn:disabled{opacity:.45;cursor:default;transform:none}
 .spacer{flex:1}
@@ -62,7 +73,9 @@ header p{margin:0;color:var(--mu);font-size:.82rem}
 .tag{display:inline-block;font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:4px;margin:0 4px 0 2px;vertical-align:1px}
 .tag.ok{background:var(--ok);color:#fff}
 .tag.no{background:var(--no);color:#fff}
-.footnav{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.footnav{display:flex;flex-direction:column;gap:8px}
+.footrow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.footrow .btn,.footnav>.btn{padding:11px 12px;font-size:.9rem;border-radius:10px;width:100%}
 .scorebox{text-align:center;padding:18px 12px}
 .scorebox .big{font-size:2.1rem;font-weight:800;color:var(--pr);line-height:1.1}
 .scorebox p{margin:6px 0 0;color:var(--mu);font-size:.9rem}
@@ -245,9 +258,11 @@ h+='</div>';
 var curQi=qIdxAt(st.idx);
 h+=cardHTML(st.idx,isLat&&map[curQi]!==undefined);
 h+='<div class="card footnav">';
-h+='<button class="btn" data-act="prev" '+(st.idx===0?'disabled':'')+'>← Sebelumnya</button>';
+h+='<div class="footrow">';
+h+='<button class="btn prev" data-act="prev" '+(st.idx===0?'disabled':'')+'>← Sebelumnya</button>';
+h+='<button class="btn next" data-act="next" '+(st.idx===Q.length-1?'disabled':'')+'>Berikutnya →</button>';
+h+='</div>';
 if(!isLat&&!st.sub)h+='<button class="btn primary" data-act="submit">Selesai &amp; Nilai ('+done+'/'+Q.length+')</button>';
-h+='<button class="btn '+(isLat?'primary':'')+'" data-act="next" '+(st.idx===Q.length-1?'disabled':'')+'>Berikutnya →</button>';
 h+='</div>';
 h+='<p class="note">Progres &amp; skor tersimpan lokal di perangkat ini saja (tidak terlihat orang lain).</p>';
 app.innerHTML=h;
