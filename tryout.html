@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="id">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SM6P8L650"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8SM6P8L650');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Try Out Mini · NIHONGO SB30</title>
@@ -20,6 +29,9 @@
       --green-soft: rgba(34, 197, 94, 0.15);
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.15);
+      --tl: #14b8a6;
+      --tl-bg: #0f2e2b;
+      --tl-bd: #1e5f58;
     }
 
     * { box-sizing: border-box; }
@@ -102,6 +114,20 @@
       margin-top: 12px;
     }
 
+    .to-footrow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .to-footrow .to-btn {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 14px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
     .to-btn {
       padding: 9px 14px;
       border-radius: 10px;
@@ -115,6 +141,22 @@
     }
     .to-btn:hover { background: #263147; border-color: #3e4d6b; }
     .to-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .to-btn-prev {
+      background: #101622;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .to-btn-next {
+      background: var(--tl-bg);
+      border-color: var(--tl-bd);
+      color: var(--tl);
+      font-weight: 700;
+    }
+    .to-btn-next:hover {
+      background: #133a36;
+      border-color: var(--tl);
+    }
 
     .to-btn-primary {
       background: var(--primary);
@@ -258,9 +300,9 @@
       <p style="margin:10px 0;font-weight:600;" id="qAsk"></p>
       <div id="qOpts"></div>
       <div class="to-exp" id="qExp" style="display:none;"></div>
-      <div class="to-row" style="justify-content:space-between;margin-top:16px;">
-        <button class="to-btn" id="btnPrev" type="button">← Sebelumnya</button>
-        <button class="to-btn to-btn-primary" id="btnNext" type="button">Berikutnya →</button>
+      <div class="to-footrow">
+        <button class="to-btn to-btn-prev" id="btnPrev" type="button">← Sebelumnya</button>
+        <button class="to-btn to-btn-next" id="btnNext" type="button">Berikutnya →</button>
       </div>
     </div>
 
@@ -433,7 +475,11 @@
       }
 
       document.getElementById('btnPrev').disabled = idx === 0;
-      document.getElementById('btnNext').textContent = idx === pool.length - 1 ? 'Selesai & Lihat Skor' : 'Berikutnya →';
+      const btnNext = document.getElementById('btnNext');
+      const isLast = idx === pool.length - 1;
+      btnNext.textContent = isLast ? 'Selesai & Lihat Skor' : 'Berikutnya →';
+      btnNext.classList.toggle('to-btn-primary', isLast);
+      btnNext.classList.toggle('to-btn-next', !isLast);
     }
 
     document.getElementById('btnPrev').onclick = () => { if (idx > 0) { idx--; renderQ(); } };
