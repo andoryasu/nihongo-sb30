@@ -18,5 +18,10 @@ window.DAFTAR_BAB = [
   { bab: 17, judul: 'Bentuk-Nai, Larangan, Keharusan & Batas Waktu', jumlahSoal: 20, file: 'data/latihan/bab17.js', storageKey: 'jft_bab17_state_v1' },
   { bab: 18, judul: 'Bentuk Kamus, Kemampuan & Sebelum', jumlahSoal: 20, file: 'data/latihan/bab18.js', storageKey: 'jft_bab18_state_v1' },
   { bab: 19, judul: 'Bentuk-Ta, Pengalaman & Perubahan Kondisi', jumlahSoal: 20, file: 'data/latihan/bab19.js', storageKey: 'jft_bab19_state_v1' },
-  { bab: 20, judul: 'Bentuk Biasa (普通形) & Percakapan Santai', jumlahSoal: 20, file: 'data/latihan/bab20.js', storageKey: 'jft_bab20_state_v1' }
+  { bab: 20, judul: 'Bentuk Biasa (普通形) & Percakapan Santai', jumlahSoal: 20, file: 'data/latihan/bab20.js', storageKey: 'jft_bab20_state_v1' },
+  { bab: 21, judul: 'Perkiraan/Opini, Kutipan & Konfirmasi', jumlahSoal: 20, file: 'data/latihan/bab21.js', storageKey: 'jft_bab21_state_v1' },
+  { bab: 22, judul: 'Anak Kalimat Penjelas KB & Waktu/Janji/Urusan', jumlahSoal: 20, file: 'data/latihan/bab22.js', storageKey: 'jft_bab22_state_v1' },
+  { bab: 23, judul: 'Keterangan Waktu (~とき), Akibat Otomatis (~と) & Panca Indra', jumlahSoal: 20, file: 'data/latihan/bab23.js', storageKey: 'jft_bab23_state_v1' },
+  { bab: 24, judul: 'Memberi & Menerima Bantuan (くれます/あげます/もらいます)', jumlahSoal: 20, file: 'data/latihan/bab24.js', storageKey: 'jft_bab24_state_v1' },
+  { bab: 25, judul: 'Pengandaian (~たら), Pertentangan (~ても/~でも) & Syarat', jumlahSoal: 20, file: 'data/latihan/bab25.js', storageKey: 'jft_bab25_state_v1' }
 ];
