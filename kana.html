@@ -20,7 +20,7 @@
     body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.5;-webkit-tap-highlight-color:transparent}
     .wrap{max-width:720px;margin:0 auto;padding:16px 12px 48px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-    .back{text-decoration:none;color:var(--tx);font-weight:700;font-size:.9rem}
+    .back{text-decoration:none;color:var(--tx);font-weight:700;font-size:.9rem;cursor:pointer}
     .pill-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
     .script-tab{padding:11px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--mu);font-weight:800;font-size:.95rem;cursor:pointer}
     .script-tab.active{border-color:var(--pr);background:var(--prbg);color:var(--pr)}
@@ -83,7 +83,7 @@
 <body>
   <div class="wrap">
     <div class="top">
-      <a class="back" href="index.html">← Kembali ke Beranda</a>
+      <a class="back" id="btnTopBack" href="index.html">← Kembali ke Beranda</a>
       <span style="font-size:.82rem;font-weight:700;color:var(--mu);">💪 できるよ！</span>
     </div>
 
@@ -110,6 +110,7 @@
       let currentScript = 'hiragana';
       let currentView = 'learn';
       let selectedStageId = null;
+      let inQuiz = false;
       let gachaCount = 20; // default nyaman, bisa pilih 10 / 20 / 30 / 'all'
 
       let state = loadState();
@@ -129,6 +130,29 @@
       function saveState() {
         try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
       }
+
+      const btnTopBack = document.getElementById('btnTopBack');
+      function updateTopBack() {
+        if (inQuiz) {
+          btnTopBack.textContent = '← Kembali ke Menu';
+        } else if (currentView === 'learn' && selectedStageId) {
+          btnTopBack.textContent = '← Daftar Stage';
+        } else {
+          btnTopBack.textContent = '← Kembali ke Beranda';
+        }
+      }
+
+      btnTopBack.addEventListener('click', (e) => {
+        if (inQuiz) {
+          e.preventDefault();
+          inQuiz = false;
+          render();
+        } else if (currentView === 'learn' && selectedStageId) {
+          e.preventDefault();
+          selectedStageId = null;
+          renderLearn();
+        }
+      });
 
       function getData() {
         return currentScript === 'hiragana' ? window.KANA_HIRAGANA : window.KANA_KATAKANA;
@@ -182,6 +206,7 @@
           btn.classList.add('active');
           currentView = btn.dataset.view;
           selectedStageId = null;
+          inQuiz = false;
           render();
         };
       });
@@ -192,10 +217,13 @@
         document.getElementById('tabKata').classList.toggle('active', sc === 'katakana');
         document.getElementById('tabKata').classList.toggle('kata', sc === 'katakana');
         selectedStageId = null;
+        inQuiz = false;
         render();
       }
 
       function render() {
+        inQuiz = false;
+        updateTopBack();
         if (currentView === 'learn') renderLearn();
         else if (currentView === 'practice') renderPracticeMenu();
         else if (currentView === 'review') renderReview();
@@ -212,6 +240,7 @@
         if (selectedStageId) {
           const stg = data.stages.find(s => s.id === selectedStageId);
           if (!stg) { selectedStageId = null; return renderLearn(); }
+          updateTopBack();
           mainEl.innerHTML = `
             <div class="card">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -262,6 +291,7 @@
           return;
         }
 
+        updateTopBack();
         const cLbl = gachaCount === 'all' ? `${allChars.length} soal` : `${resolveCount(allChars.length)} soal`;
         const wLbl = gachaCount === 'all' ? `${allWords.length} kata` : `${resolveCount(allWords.length)} kata`;
 
@@ -451,6 +481,8 @@
       }
 
       function startWordQuiz(wordPool, count = 10, label = 'Latihan Baca Kata') {
+        inQuiz = true;
+        updateTopBack();
         const qs = shuffle(wordPool).slice(0, count);
         let idx = 0, score = 0;
         function show() {
@@ -500,6 +532,8 @@
       }
 
       function runQuiz(qs, dPool, mode, stg, label = 'Kuis') {
+        inQuiz = true;
+        updateTopBack();
         let idx = 0, score = 0;
         function show() {
           const item = qs[idx];
