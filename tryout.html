@@ -58,6 +58,7 @@
       color: var(--text);
       font-size: 14px;
       opacity: 0.9;
+      cursor: pointer;
     }
     .to-back:hover { opacity: 1; color: #93c5fd; }
 
@@ -247,7 +248,7 @@
 <body>
   <div class="to-wrap">
     <div class="to-top">
-      <a class="to-back" href="index.html">← Kembali ke Beranda</a>
+      <a class="to-back" id="btnTopBack" href="index.html">← Kembali ke Beranda</a>
       <button class="to-btn" id="btnFuri" type="button">Furigana: ON</button>
     </div>
 
@@ -319,6 +320,7 @@
   <script src="data/latihan/daftar-bab.js"></script>
   <script>
     const daftarBab = window.DAFTAR_BAB || [];
+    const btnTopBack = document.getElementById('btnTopBack');
     const babListEl = document.getElementById('babList');
     const setupView = document.getElementById('setupView');
     const quizView = document.getElementById('quizView');
@@ -331,6 +333,22 @@
     let answers = [];
     let idx = 0;
     let mode = 'latihan';
+
+    function updateTopBack() {
+      const onSetup = setupView.style.display !== 'none';
+      btnTopBack.textContent = onSetup ? '← Kembali ke Beranda' : '← Atur Try Out';
+    }
+
+    btnTopBack.addEventListener('click', (e) => {
+      if (setupView.style.display === 'none') {
+        e.preventDefault();
+        quizView.style.display = 'none';
+        resultView.style.display = 'none';
+        setupView.style.display = 'block';
+        updateTopBack();
+        window.scrollTo(0, 0);
+      }
+    });
 
     function formatFuri(text) {
       if (!text) return '';
@@ -365,6 +383,7 @@
       updateSelectedCount();
     }
     renderDaftarBab();
+    updateTopBack();
 
     document.getElementById('btnFuri').onclick = (e) => {
       showFuri = !showFuri;
@@ -427,6 +446,7 @@
         setupView.style.display = 'none';
         resultView.style.display = 'none';
         quizView.style.display = 'block';
+        updateTopBack();
         renderQ();
       } catch (err) {
         statusText.textContent = err.message;
@@ -494,6 +514,7 @@
       const skor = Math.round((benar / pool.length) * 100);
       quizView.style.display = 'none';
       resultView.style.display = 'block';
+      updateTopBack();
       document.getElementById('resScore').textContent = `${benar} / ${pool.length} Benar (${skor})`;
 
       document.getElementById('resReview').innerHTML = pool.map((q, i) => {
@@ -515,6 +536,7 @@
     document.getElementById('btnRetry').onclick = () => {
       resultView.style.display = 'none';
       setupView.style.display = 'block';
+      updateTopBack();
     };
   </script>
 </body>
