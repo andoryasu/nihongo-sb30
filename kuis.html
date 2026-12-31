@@ -92,7 +92,7 @@ header p{margin:0;color:var(--mu);font-size:.82rem}
 var app=document.getElementById('app');
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function showErr(msg){
-app.innerHTML='<div class="card center"><p style="margin:0 0 14px;font-weight:600">'+esc(msg)+'</p><a class="btn primary" href="index.html">← Kembali ke Menu Bab</a></div>';
+app.innerHTML='<div class="card center"><p style="margin:0 0 14px;font-weight:600">'+esc(msg)+'</p><a class="btn primary" href="latihan.html">← Kembali ke Menu Bab</a></div>';
 }
 var m=location.search.match(/[?&]bab=(\d+)/);
 if(!m){showErr('Pilih bab terlebih dahulu dari halaman menu.');return}
@@ -206,7 +206,7 @@ var map=curAns();
 var done=countAns(map);
 var okc=countOk(map);
 var pct=Math.round((done/Q.length)*100);
-var h='<header><div class="toprow"><a class="btn sm" href="index.html">← Menu Bab</a></div>';
+var h='<header><div class="toprow"><a class="btn sm" href="latihan.html">← Menu Bab</a></div>';
 h+='<h1>'+esc(titleTxt)+'</h1><p>'+esc(subTxt)+'</p>';
 h+='<div class="bar">';
 h+='<button class="btn '+(isLat?'on':'')+'" data-act="mode" data-v="latihan">Mode Latihan</button>';
