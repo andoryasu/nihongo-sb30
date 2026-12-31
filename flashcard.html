@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="id">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8SM6P8L650"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-8SM6P8L650');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
   <title>Flashcard Kotoba — SB30</title>
@@ -27,7 +36,7 @@
     }
     .wrap{max-width:740px;margin:0 auto;padding:16px 12px 140px}
     .top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-    .back{text-decoration:none;color:var(--tx);font-weight:700;font-size:.9rem}
+    .back{text-decoration:none;color:var(--tx);font-weight:700;font-size:.9rem;cursor:pointer}
     .card-box{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:12px}
 
     /* Banner Resume Sesi */
@@ -193,7 +202,7 @@
 <body>
   <div class="wrap">
     <div class="top">
-      <a class="back" href="index.html">← Kembali ke Beranda</a>
+      <a class="back" id="btnTopBack" href="index.html">← Kembali ke Beranda</a>
       <button class="btn" id="btnFuri" type="button">Cara Baca: ON</button>
     </div>
 
@@ -325,6 +334,7 @@
       const daftar = Array.isArray(window.DAFTAR_KOTOBA) ? window.DAFTAR_KOTOBA : [];
       const PM = window.SB30Progress;
 
+      const btnTopBack = document.getElementById('btnTopBack');
       const babListEl = document.getElementById('babList');
       const setupView = document.getElementById('setupView');
       const studyView = document.getElementById('studyView');
@@ -368,6 +378,21 @@
       let idx = 0;
       let flipped = false;
       let answerLock = false;
+
+      function updateTopBack() {
+        const onSetup = setupView.style.display !== 'none';
+        btnTopBack.textContent = onSetup ? '← Kembali ke Beranda' : '← Pilih Bab';
+      }
+
+      btnTopBack.addEventListener('click', (e) => {
+        if (studyView.style.display !== 'none') {
+          e.preventDefault();
+          document.getElementById('btnBackSetup').click();
+        } else if (doneView.style.display !== 'none') {
+          e.preventDefault();
+          document.getElementById('btnDoneSetup').click();
+        }
+      });
 
       function shuffle(arr) {
         const a = arr.slice();
@@ -505,6 +530,7 @@
       refreshStats();
       renderBabList();
       checkResumeBanner();
+      updateTopBack();
 
       btnFuri.onclick = () => {
         showFuri = !showFuri;
@@ -599,6 +625,7 @@
           setupView.style.display = 'none';
           doneView.style.display = 'none';
           studyView.style.display = 'block';
+          updateTopBack();
           updateStickyBar();
           persistSession();
           renderCard();
@@ -643,6 +670,7 @@
           setupView.style.display = 'none';
           doneView.style.display = 'none';
           studyView.style.display = 'block';
+          updateTopBack();
           updateStickyBar();
           renderCard();
           startTimer(selectedTimerMin);
@@ -744,6 +772,7 @@
         }
         studyView.style.display = 'none';
         doneView.style.display = 'block';
+        updateTopBack();
         updateStickyBar();
         refreshStats();
         renderBabList();
@@ -802,6 +831,7 @@
         persistSession();
         studyView.style.display = 'none';
         setupView.style.display = 'block';
+        updateTopBack();
         refreshStats();
         renderBabList();
         checkResumeBanner();
@@ -811,6 +841,7 @@
         stopTimer();
         doneView.style.display = 'none';
         setupView.style.display = 'block';
+        updateTopBack();
         refreshStats();
         renderBabList();
         checkResumeBanner();
@@ -824,6 +855,7 @@
         flipped = false;
         doneView.style.display = 'none';
         studyView.style.display = 'block';
+        updateTopBack();
         persistSession();
         renderCard();
         startTimer(selectedTimerMin);
@@ -836,6 +868,7 @@
         flipped = false;
         doneView.style.display = 'none';
         studyView.style.display = 'block';
+        updateTopBack();
         persistSession();
         renderCard();
         startTimer(selectedTimerMin);
