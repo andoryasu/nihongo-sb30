@@ -23,5 +23,10 @@ window.DAFTAR_BAB = [
   { bab: 22, judul: 'Anak Kalimat Penjelas KB & Waktu/Janji/Urusan', jumlahSoal: 20, file: 'data/latihan/bab22.js', storageKey: 'jft_bab22_state_v1' },
   { bab: 23, judul: 'Keterangan Waktu (~とき), Akibat Otomatis (~と) & Panca Indra', jumlahSoal: 20, file: 'data/latihan/bab23.js', storageKey: 'jft_bab23_state_v1' },
   { bab: 24, judul: 'Memberi & Menerima Bantuan (くれます/あげます/もらいます)', jumlahSoal: 20, file: 'data/latihan/bab24.js', storageKey: 'jft_bab24_state_v1' },
-  { bab: 25, judul: 'Pengandaian (~たら), Pertentangan (~ても/~でも) & Syarat', jumlahSoal: 20, file: 'data/latihan/bab25.js', storageKey: 'jft_bab25_state_v1' }
+  { bab: 25, judul: 'Pengandaian (~たら), Pertentangan (~ても/~でも) & Syarat', jumlahSoal: 20, file: 'data/latihan/bab25.js', storageKey: 'jft_bab25_state_v1' },
+  { bab: 26, judul: 'Penjelasan (~んです), Permintaan Sopan & Meminta Saran', jumlahSoal: 20, file: 'data/latihan/bab26.js', storageKey: 'jft_bab26_state_v1' },
+  { bab: 27, judul: 'Kata Kerja Potensial, 見えます/聞こえます & ～しか……ない', jumlahSoal: 20, file: 'data/latihan/bab27.js', storageKey: 'jft_bab27_state_v1' },
+  { bab: 28, judul: 'KKながら (Sambil), Kebiasaan & Bentuk Biasa + し', jumlahSoal: 20, file: 'data/latihan/bab28.js', storageKey: 'jft_bab28_state_v1' },
+  { bab: 29, judul: 'KK Intransitif ています, ～てしまいました & どこかに/で', jumlahSoal: 20, file: 'data/latihan/bab29.js', storageKey: 'jft_bab29_state_v1' },
+  { bab: 30, judul: 'KK Transitif てあります, ておきます (Persiapan) & それは～', jumlahSoal: 20, file: 'data/latihan/bab30.js', storageKey: 'jft_bab30_state_v1' }
 ];
