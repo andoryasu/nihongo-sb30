@@ -43,7 +43,7 @@
       line-height: 1.5;
     }
 
-    .to-wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 60px; }
+    .to-wrap { max-width: 820px; margin: 0 auto; padding: 20px 16px 175px; }
     .to-top {
       display: flex;
       justify-content: space-between;
@@ -74,7 +74,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
       gap: 10px;
-      margin: 14px 0 18px;
+      margin: 14px 0 8px;
     }
     .to-bab-item {
       display: flex;
@@ -167,23 +167,146 @@
     .to-btn-primary:hover { background: var(--primary-hover); }
 
     .to-select {
-      padding: 8px 12px;
+      padding: 8px 10px;
       border-radius: 10px;
       border: 1px solid var(--border);
-      font-size: 13.5px;
+      font-size: 13px;
+      font-weight: 600;
       background: #121826;
       color: var(--text);
       outline: none;
     }
     .to-select:focus { border-color: var(--primary); }
 
-    .to-label {
-      font-size: 13.5px;
-      font-weight: 600;
+    /* Sticky Floating Action Bar */
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(22, 29, 43, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.4);
+      transform: translateY(115%);
+      transition: transform 0.24s cubic-bezier(0.2, 0.85, 0.25, 1);
+    }
+    .sticky-bar.show { transform: translateY(0); }
+    .sticky-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sticky-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sticky-count {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .timer-pills {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .t-pill {
+      padding: 4px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: #121826;
       color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .t-pill.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: #93c5fd;
+    }
+    .custom-timer-row {
+      display: none;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .custom-timer-row.show { display: flex; }
+    .custom-timer-input {
+      width: 64px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--primary);
+      background: #121826;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13px;
+      text-align: center;
+      outline: none;
+    }
+    .sticky-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+    @media (max-width: 480px) {
+      .sticky-controls {
+        grid-template-columns: 1fr 1fr;
+      }
+      .sticky-controls .to-btn-primary {
+        grid-column: 1 / -1;
+      }
+    }
+    .sticky-controls .to-btn {
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Timer Badge in Quiz */
+    .quiz-meta-right {
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+    .timer-badge {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 99px;
+      background: var(--primary-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-badge.show { display: inline-flex; }
+    .timer-badge.urgent {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: var(--red);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
     }
 
     .to-jp {
@@ -254,7 +377,7 @@
 
     <div class="to-card" id="setupView">
       <h2 style="margin:0 0 6px;font-size:22px;">Try Out Mini (By Request)</h2>
-      <p style="margin:0 0 14px;color:var(--muted);font-size:14px;">Pilih bab yang mau diacak, atur jumlah soal, lalu mulai.</p>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:14px;">Pilih bab yang mau diacak — tombol mulai &amp; timer otomatis muncul di bawah.</p>
 
       <div class="to-row" style="margin-bottom:8px;">
         <button class="to-btn" id="btnAll" type="button">Pilih Semua</button>
@@ -264,36 +387,16 @@
       </div>
 
       <div class="to-grid" id="babList"></div>
-
-      <div class="to-row" style="border-top:1px solid var(--border);padding-top:14px;">
-        <label class="to-label">Jumlah Soal:
-          <select class="to-select" id="jumlahSoal">
-            <option value="10">10 Soal</option>
-            <option value="15">15 Soal</option>
-            <option value="20" selected>20 Soal</option>
-            <option value="25">25 Soal</option>
-            <option value="30">30 Soal</option>
-            <option value="50">50 Soal</option>
-          </select>
-        </label>
-        <label class="to-label">Mode:
-          <select class="to-select" id="modeKuis">
-            <option value="latihan">Latihan (Pembahasan Langsung)</option>
-            <option value="simulasi">Simulasi (Skor di Akhir)</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="to-row" style="margin-top:16px;">
-        <button class="to-btn to-btn-primary" id="btnStart" type="button">Mulai Try Out</button>
-        <span id="statusText" style="font-size:13px;color:var(--muted);"></span>
-      </div>
+      <div id="statusText" style="font-size:13px;color:var(--red);margin-top:8px;"></div>
     </div>
 
     <div class="to-card" id="quizView" style="display:none;">
       <div class="to-top">
         <span class="to-badge" id="qMeta"></span>
-        <span style="font-weight:700;font-size:14px;color:var(--muted);" id="qProg"></span>
+        <div class="quiz-meta-right">
+          <span class="timer-badge" id="timerBadge">⏱ 30:00</span>
+          <span style="font-weight:700;font-size:14px;color:var(--muted);" id="qProg"></span>
+        </div>
       </div>
       <h3 style="margin:6px 0;" id="qTitle"></h3>
       <p style="margin:6px 0;color:#d1d5db;font-size:14.5px;" id="qIntro"></p>
@@ -308,12 +411,48 @@
     </div>
 
     <div class="to-card" id="resultView" style="display:none;">
-      <h2 style="margin:0 0 6px;">Hasil Try Out Mini</h2>
+      <h2 style="margin:0 0 6px;" id="resTitle">Hasil Try Out Mini</h2>
       <p style="font-size:26px;font-weight:800;margin:8px 0;color:#93c5fd;" id="resScore"></p>
       <div class="to-row" style="margin-bottom:16px;">
         <button class="to-btn to-btn-primary" id="btnRetry" type="button">Atur Try Out Baru</button>
       </div>
       <div id="resReview"></div>
+    </div>
+  </div>
+
+  <!-- STICKY FLOATING ACTION BAR -->
+  <div class="sticky-bar" id="stickyBar" aria-hidden="true">
+    <div class="sticky-inner">
+      <div class="sticky-top">
+        <span class="sticky-count" id="stickyCount">1 bab dipilih</span>
+        <div class="timer-pills" role="group" aria-label="Pilih Timer">
+          <button type="button" class="t-pill" data-min="0">Tanpa</button>
+          <button type="button" class="t-pill" data-min="15">15m</button>
+          <button type="button" class="t-pill" data-min="20">20m</button>
+          <button type="button" class="t-pill active" data-min="30">30m</button>
+          <button type="button" class="t-pill" data-min="custom">Custom</button>
+        </div>
+      </div>
+      <div class="custom-timer-row" id="customTimerRow">
+        <span>Durasi custom:</span>
+        <input type="number" id="customTimerInput" class="custom-timer-input" min="1" max="120" value="45" inputmode="numeric" />
+        <span>menit</span>
+      </div>
+      <div class="sticky-controls">
+        <select class="to-select" id="jumlahSoal" aria-label="Jumlah Soal">
+          <option value="10">10 Soal</option>
+          <option value="15">15 Soal</option>
+          <option value="20" selected>20 Soal</option>
+          <option value="25">25 Soal</option>
+          <option value="30">30 Soal</option>
+          <option value="50">50 Soal</option>
+        </select>
+        <select class="to-select" id="modeKuis" aria-label="Mode Kuis">
+          <option value="latihan">Latihan</option>
+          <option value="simulasi">Simulasi</option>
+        </select>
+        <button class="to-btn to-btn-primary" id="btnStart" type="button">Mulai Try Out</button>
+      </div>
     </div>
   </div>
 
@@ -327,25 +466,93 @@
     const resultView = document.getElementById('resultView');
     const statusText = document.getElementById('statusText');
     const selectedCountEl = document.getElementById('selectedCount');
+    const stickyBar = document.getElementById('stickyBar');
+    const stickyCount = document.getElementById('stickyCount');
+    const timerBadge = document.getElementById('timerBadge');
+    const customTimerRow = document.getElementById('customTimerRow');
+    const customTimerInput = document.getElementById('customTimerInput');
 
     let showFuri = true;
     let pool = [];
     let answers = [];
     let idx = 0;
     let mode = 'latihan';
+    let selectedTimerMin = 30;
+    let timerInterval = null;
+    let remainingSec = 0;
+
+    function formatTime(sec) {
+      const s = Math.max(0, sec);
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function getSelectedTimerMin() {
+      const activePill = document.querySelector('.t-pill.active');
+      if (!activePill) return 0;
+      if (activePill.dataset.min === 'custom') {
+        const val = parseInt(customTimerInput.value, 10);
+        if (isNaN(val) || val < 1) return 1;
+        return Math.min(val, 120);
+      }
+      return Number(activePill.dataset.min || 0);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerBadge.classList.remove('show', 'urgent');
+    }
+
+    function startTimer(minutes) {
+      stopTimer();
+      if (!minutes || minutes <= 0) return;
+      remainingSec = minutes * 60;
+      timerBadge.textContent = `⏱ ${formatTime(remainingSec)}`;
+      timerBadge.classList.add('show');
+      timerBadge.classList.toggle('urgent', remainingSec <= 60);
+
+      timerInterval = setInterval(() => {
+        remainingSec--;
+        timerBadge.textContent = `⏱ ${formatTime(remainingSec)}`;
+        timerBadge.classList.toggle('urgent', remainingSec <= 60);
+        if (remainingSec <= 0) {
+          stopTimer();
+          showResult(true);
+        }
+      }, 1000);
+    }
 
     function updateTopBack() {
       const onSetup = setupView.style.display !== 'none';
       btnTopBack.textContent = onSetup ? '← Kembali ke Beranda' : '← Atur Try Out';
     }
 
+    function updateStickyBar() {
+      const total = babListEl.querySelectorAll('input:checked').length;
+      const onSetup = setupView.style.display !== 'none';
+      if (onSetup && total > 0) {
+        stickyCount.textContent = total === 1 ? '1 bab dipilih' : `${total} bab dipilih`;
+        stickyBar.classList.add('show');
+        stickyBar.setAttribute('aria-hidden', 'false');
+      } else {
+        stickyBar.classList.remove('show');
+        stickyBar.setAttribute('aria-hidden', 'true');
+      }
+    }
+
     btnTopBack.addEventListener('click', (e) => {
       if (setupView.style.display === 'none') {
         e.preventDefault();
+        stopTimer();
         quizView.style.display = 'none';
         resultView.style.display = 'none';
         setupView.style.display = 'block';
         updateTopBack();
+        updateStickyBar();
         window.scrollTo(0, 0);
       }
     });
@@ -368,6 +575,7 @@
       const total = babListEl.querySelectorAll('input:checked').length;
       selectedCountEl.textContent = `${total} bab dipilih`;
       if (total > 0) statusText.textContent = '';
+      updateStickyBar();
     }
 
     function renderDaftarBab() {
@@ -384,6 +592,23 @@
     }
     renderDaftarBab();
     updateTopBack();
+
+    document.querySelectorAll('.t-pill').forEach((pill) => {
+      pill.onclick = () => {
+        document.querySelectorAll('.t-pill').forEach((p) => p.classList.remove('active'));
+        pill.classList.add('active');
+        const isCustom = pill.dataset.min === 'custom';
+        customTimerRow.classList.toggle('show', isCustom);
+        if (isCustom) {
+          setTimeout(() => customTimerInput.focus(), 50);
+        }
+        selectedTimerMin = getSelectedTimerMin();
+      };
+    });
+
+    customTimerInput.addEventListener('input', () => {
+      selectedTimerMin = getSelectedTimerMin();
+    });
 
     document.getElementById('btnFuri').onclick = (e) => {
       showFuri = !showFuri;
@@ -426,9 +651,11 @@
 
       const btn = document.getElementById('btnStart');
       btn.disabled = true;
-      statusText.textContent = 'Memuat soal...';
+      btn.textContent = 'Memuat...';
+      statusText.textContent = '';
       mode = document.getElementById('modeKuis').value;
       const targetJumlah = Number(document.getElementById('jumlahSoal').value);
+      selectedTimerMin = getSelectedTimerMin();
 
       try {
         const collected = [];
@@ -447,11 +674,15 @@
         resultView.style.display = 'none';
         quizView.style.display = 'block';
         updateTopBack();
+        updateStickyBar();
         renderQ();
+        startTimer(selectedTimerMin);
+        window.scrollTo(0, 0);
       } catch (err) {
         statusText.textContent = err.message;
       } finally {
         btn.disabled = false;
+        btn.textContent = 'Mulai Try Out';
       }
     };
 
@@ -505,16 +736,19 @@
     document.getElementById('btnPrev').onclick = () => { if (idx > 0) { idx--; renderQ(); } };
     document.getElementById('btnNext').onclick = () => {
       if (idx < pool.length - 1) { idx++; renderQ(); }
-      else showResult();
+      else showResult(false);
     };
 
-    function showResult() {
+    function showResult(timeUp) {
+      stopTimer();
       let benar = 0;
       pool.forEach((q, i) => { if (answers[i] === q.k) benar++; });
       const skor = Math.round((benar / pool.length) * 100);
       quizView.style.display = 'none';
       resultView.style.display = 'block';
       updateTopBack();
+      updateStickyBar();
+      document.getElementById('resTitle').textContent = timeUp ? '⏱ Waktu Habis!' : 'Hasil Try Out Mini';
       document.getElementById('resScore').textContent = `${benar} / ${pool.length} Benar (${skor})`;
 
       document.getElementById('resReview').innerHTML = pool.map((q, i) => {
@@ -531,12 +765,16 @@
             <div class="to-exp">${expHtml}</div>
           </div>`;
       }).join('');
+      window.scrollTo(0, 0);
     }
 
     document.getElementById('btnRetry').onclick = () => {
+      stopTimer();
       resultView.style.display = 'none';
       setupView.style.display = 'block';
       updateTopBack();
+      updateStickyBar();
+      window.scrollTo(0, 0);
     };
   </script>
 </body>
